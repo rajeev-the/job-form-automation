@@ -5,6 +5,7 @@
   "main": "fill.js",
   "scripts": {
     "start": "node fill.js",
+    "scan-deep": "node deep_scanner.js",
     "scan-jobs": "node scan_linkedin.js",
     "dashboard": "open jobs_dashboard.html",
     "test-form": "node fill.js --url file:///Users/rajeevranjan/Programming/automation/test-form.html",

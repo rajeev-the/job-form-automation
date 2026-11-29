@@ -1,24 +1,15 @@
-// dashboard_generator.js - Generates a modern interactive HTML dashboard for scraped 24h jobs
+// dashboard_generator.js - Generates dual-tab dashboard for verified 24h jobs & recruiter feed posts
 const fs = require('fs');
 const path = require('path');
 
-function generateHtmlDashboard(jobs, scanTimestamp) {
-  const categories = [
-    { key: 'all', label: 'All Roles' },
-    { key: 'java', label: 'Java Backend' },
-    { key: 'flutter', label: 'Flutter / Mobile' },
-    { key: 'full_stack', label: 'Full Stack' },
-    { key: 'software_dev', label: 'Software Engineer' },
-    { key: 'ai_network', label: 'AI & NOC' }
-  ];
-
+function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp = Date.now()) {
   const categoryCounts = {
-    all: jobs.length,
-    java: jobs.filter(j => j.roleKey === 'java').length,
-    flutter: jobs.filter(j => j.roleKey === 'flutter').length,
-    full_stack: jobs.filter(j => j.roleKey === 'full_stack').length,
-    software_dev: jobs.filter(j => j.roleKey === 'default_software_dev' || j.roleKey === 'software_dev').length,
-    ai_network: jobs.filter(j => j.roleKey === 'ai_network').length
+    all: verifiedJobs.length,
+    java: verifiedJobs.filter(j => j.roleKey === 'java').length,
+    flutter: verifiedJobs.filter(j => j.roleKey === 'flutter').length,
+    full_stack: verifiedJobs.filter(j => j.roleKey === 'full_stack').length,
+    software_dev: verifiedJobs.filter(j => j.roleKey === 'default_software_dev' || j.roleKey === 'software_dev').length,
+    ai_network: verifiedJobs.filter(j => j.roleKey === 'ai_network').length
   };
 
   const html = `<!DOCTYPE html>
@@ -26,18 +17,20 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LinkedIn 24h Jobs Dashboard | Rajeev Ranjan</title>
+  <title>LinkedIn 24h Fresher Jobs & Recruiter Feed | Rajeev Ranjan</title>
   <style>
     :root {
-      --bg: #0f172a;
+      --bg: #0b1120;
       --card-bg: #1e293b;
+      --card-hover: #24344d;
       --border: #334155;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --primary: #38bdf8;
       --primary-hover: #0ea5e9;
       --success: #10b981;
-      --accent: #8b5cf6;
+      --accent: #a855f7;
+      --warning: #f59e0b;
     }
     body {
       margin: 0;
@@ -48,7 +41,7 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
       padding: 32px 24px;
     }
     .container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
     }
     header {
@@ -60,7 +53,7 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
       gap: 6px;
       background: rgba(16, 185, 129, 0.15);
       color: var(--success);
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 9999px;
       font-size: 13px;
       font-weight: 600;
@@ -76,12 +69,49 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
     }
     h1 {
       margin: 0 0 8px 0;
-      font-size: 28px;
+      font-size: 30px;
       letter-spacing: -0.02em;
     }
     .subtitle {
       color: var(--text-muted);
       font-size: 14px;
+    }
+    /* Main View Switcher Tabs */
+    .view-switcher {
+      display: flex;
+      gap: 12px;
+      margin: 24px 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    .view-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .view-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+    .view-btn.active {
+      background: var(--primary);
+      color: #0b1120;
+      border-color: var(--primary);
+    }
+    .count-bubble {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 12px;
     }
     /* Metrics Row */
     .metrics {
@@ -118,7 +148,6 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
     .search-box {
       flex: 1;
       min-width: 260px;
-      position: relative;
     }
     .search-input {
       width: 100%;
@@ -152,17 +181,17 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
     }
     .pill:hover, .pill.active {
       background: var(--primary);
-      color: #0f172a;
+      color: #0b1120;
       border-color: var(--primary);
       font-weight: 600;
     }
-    /* Job Cards Grid */
-    .job-grid {
+    /* Grids */
+    .job-grid, .posts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
       gap: 20px;
     }
-    .job-card {
+    .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -172,38 +201,43 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
       justify-content: space-between;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .job-card:hover {
+    .card:hover {
       transform: translateY(-2px);
       border-color: var(--primary);
     }
-    .job-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 12px;
-    }
-    .job-title {
+    .card-title {
       font-size: 18px;
       font-weight: 600;
       color: var(--text);
       margin: 0 0 4px 0;
       line-height: 1.3;
     }
-    .company-name {
+    .card-author {
       color: var(--text-muted);
       font-size: 14px;
       font-weight: 500;
     }
-    .location-text {
+    .card-meta {
       color: #64748b;
       font-size: 13px;
       margin-top: 4px;
+    }
+    .snippet {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 12px 0;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+      max-height: 100px;
+      overflow-y: auto;
     }
     .tag-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
     .tag {
       font-size: 12px;
@@ -212,9 +246,9 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
       font-weight: 500;
     }
     .tag-cv {
-      background: rgba(139, 92, 246, 0.15);
-      color: #c4b5fd;
-      border: 1px solid rgba(139, 92, 246, 0.3);
+      background: rgba(168, 85, 247, 0.15);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.3);
     }
     .tag-24h {
       background: rgba(16, 185, 129, 0.15);
@@ -226,7 +260,7 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
-    .tag-easy {
+    .tag-email {
       background: rgba(245, 158, 11, 0.15);
       color: #fcd34d;
       border: 1px solid rgba(245, 158, 11, 0.3);
@@ -248,10 +282,12 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
       font-weight: 600;
       transition: background 0.15s ease;
       box-sizing: border-box;
+      cursor: pointer;
     }
     .btn-primary {
       background: var(--primary);
-      color: #0f172a;
+      color: #0b1120;
+      border: none;
     }
     .btn-primary:hover {
       background: var(--primary-hover);
@@ -264,11 +300,6 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
     .btn-secondary:hover {
       background: rgba(255, 255, 255, 0.1);
     }
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-muted);
-    }
   </style>
 </head>
 <body>
@@ -276,20 +307,24 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
     <header>
       <div class="badge-live">
         <div class="pulse"></div>
-        Last 24 Hours Fresher Openings
+        Verified Under 24h &bull; Freshers & Apprentices Only
       </div>
-      <h1>Active Job Openings for Your Resumes</h1>
-      <div class="subtitle">Scanned from your LinkedIn session on ${new Date(scanTimestamp || Date.now()).toLocaleString()} &bull; Tailored to your 5 CV categories</div>
+      <h1>LinkedIn Hiring Feed & 24h Verified Jobs</h1>
+      <div class="subtitle">Scanned with deep description filtering &bull; Filtered for entry-level (< 2 years) &bull; Tailored to your 5 CVs</div>
     </header>
 
     <div class="metrics">
       <div class="metric-card">
-        <div class="metric-val" id="count-total">${jobs.length}</div>
-        <div class="metric-lbl">Total 24h Jobs Found</div>
+        <div class="metric-val" id="count-total">${verifiedJobs.length}</div>
+        <div class="metric-lbl">Verified 24h Job Listings</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">${feedPosts.length}</div>
+        <div class="metric-lbl">Direct Recruiter Hiring Posts</div>
       </div>
       <div class="metric-card">
         <div class="metric-val">${categoryCounts.java}</div>
-        <div class="metric-lbl">Java & Backend (rajeev_java.pdf)</div>
+        <div class="metric-lbl">Java Backend (rajeev_java.pdf)</div>
       </div>
       <div class="metric-card">
         <div class="metric-val">${categoryCounts.flutter}</div>
@@ -299,18 +334,27 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
         <div class="metric-val">${categoryCounts.full_stack}</div>
         <div class="metric-lbl">Full Stack (full_stack.pdf)</div>
       </div>
-      <div class="metric-card">
-        <div class="metric-val">${categoryCounts.software_dev}</div>
-        <div class="metric-lbl">Software Dev (SD.pdf)</div>
-      </div>
     </div>
 
+    <!-- View Switcher Tabs -->
+    <div class="view-switcher">
+      <button class="view-btn active" id="tab-btn-jobs" onclick="switchView('jobs')">
+        Verified Job Listings
+        <span class="count-bubble">${verifiedJobs.length}</span>
+      </button>
+      <button class="view-btn" id="tab-btn-posts" onclick="switchView('posts')">
+        Recruiter & Founder Feed Posts
+        <span class="count-bubble">${feedPosts.length}</span>
+      </button>
+    </div>
+
+    <!-- Controls -->
     <div class="controls">
       <div class="search-box">
-        <input type="text" class="search-input" id="search" placeholder="Search by title, company, or city..." oninput="filterJobs()">
+        <input type="text" class="search-input" id="search" placeholder="Search by title, company, skills, or city..." oninput="filterContent()">
       </div>
-      <div class="filter-pills">
-        <button class="pill active" onclick="setRoleFilter('all', this)">All (${jobs.length})</button>
+      <div class="filter-pills" id="role-pills">
+        <button class="pill active" onclick="setRoleFilter('all', this)">All</button>
         <button class="pill" onclick="setRoleFilter('java', this)">Java (${categoryCounts.java})</button>
         <button class="pill" onclick="setRoleFilter('flutter', this)">Flutter (${categoryCounts.flutter})</button>
         <button class="pill" onclick="setRoleFilter('full_stack', this)">Full Stack (${categoryCounts.full_stack})</button>
@@ -319,27 +363,52 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
       </div>
     </div>
 
-    <div class="job-grid" id="jobs-container">
-      ${jobs.map(j => `
-        <div class="job-card" data-role="${j.roleKey}" data-title="${(j.title || '').toLowerCase()}" data-company="${(j.company || '').toLowerCase()}" data-location="${(j.location || '').toLowerCase()}">
+    <!-- View 1: Verified Job Listings -->
+    <div class="job-grid" id="view-jobs">
+      ${verifiedJobs.map(j => `
+        <div class="card job-card" data-role="${j.roleKey}" data-title="${(j.title || '').toLowerCase()}" data-company="${(j.company || '').toLowerCase()}" data-location="${(j.location || '').toLowerCase()}">
           <div>
-            <div class="job-header">
-              <div>
-                <h3 class="job-title">${j.title}</h3>
-                <div class="company-name">${j.company}</div>
-                <div class="location-text">&#128205; ${j.location || 'India'}</div>
-              </div>
-            </div>
+            <h3 class="card-title">${j.title}</h3>
+            <div class="card-author">${j.company}</div>
+            <div class="card-meta">&#128205; ${j.location || 'India'}</div>
+
+            ${j.descriptionSnippet ? `<div class="snippet">${j.descriptionSnippet}</div>` : ''}
+
             <div class="tag-row">
-              <span class="tag tag-24h">&#9201; ${j.postedTime || '< 24 hours ago'}</span>
+              <span class="tag tag-24h">&#9201; ${j.postedTime || '< 24h ago'}</span>
               <span class="tag tag-cv">&#128196; ${j.matchedResume}</span>
               <span class="tag tag-role">${j.roleCategory}</span>
-              ${j.isEasyApply ? '<span class="tag tag-easy">&#9889; Easy Apply</span>' : ''}
+              ${j.verificationBadge ? `<span class="tag" style="background:rgba(16,185,129,0.15);color:#34d399;">&#10004; ${j.verificationBadge}</span>` : ''}
             </div>
           </div>
           <div class="card-actions">
-            <a href="${j.url}" target="_blank" class="btn btn-primary">Apply on LinkedIn &rarr;</a>
-            <button onclick="copyLink('${j.url}')" class="btn btn-secondary">Copy Link</button>
+            <a href="${j.url}" target="_blank" class="btn btn-primary">Apply Now &rarr;</a>
+            <button onclick="copyText('${j.url}')" class="btn btn-secondary">Copy Link</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- View 2: Direct Recruiter & Founder Posts -->
+    <div class="posts-grid" id="view-posts" style="display: none;">
+      ${feedPosts.map(p => `
+        <div class="card post-card" data-role="${p.roleKey || 'all'}" data-title="${(p.author || '').toLowerCase()}" data-company="${(p.headline || '').toLowerCase()}" data-location="india">
+          <div>
+            <h3 class="card-title">${p.author}</h3>
+            <div class="card-author">${p.headline || 'Recruiter / Founder'}</div>
+            <div class="card-meta">&#9201; ${p.time || '< 24h ago'}</div>
+
+            <div class="snippet">${p.snippet}</div>
+
+            <div class="tag-row">
+              <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
+              <span class="tag tag-cv">&#128196; ${p.matchedResume || 'SD.pdf'}</span>
+              ${p.emails && p.emails.length > 0 ? p.emails.map(e => `<span class="tag tag-email">&#9993; ${e}</span>`).join('') : ''}
+            </div>
+          </div>
+          <div class="card-actions">
+            ${p.applyLink ? `<a href="${p.applyLink}" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>` : (p.link ? `<a href="${p.link}" target="_blank" class="btn btn-primary">View Post &rarr;</a>` : '')}
+            ${p.emails && p.emails.length > 0 ? `<button onclick="copyText('${p.emails[0]}')" class="btn btn-secondary">Copy Email</button>` : `<button onclick="copyText('${p.link || ''}')" class="btn btn-secondary">Copy Post Link</button>`}
           </div>
         </div>
       `).join('')}
@@ -347,45 +416,58 @@ function generateHtmlDashboard(jobs, scanTimestamp) {
   </div>
 
   <script>
-    let activeCategory = 'all';
+    let currentView = 'jobs';
+    let activeRole = 'all';
 
-    function setRoleFilter(category, btn) {
-      activeCategory = category;
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      filterJobs();
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-btn-' + view).classList.add('active');
+
+      if (view === 'jobs') {
+        document.getElementById('view-jobs').style.display = 'grid';
+        document.getElementById('view-posts').style.display = 'none';
+      } else {
+        document.getElementById('view-jobs').style.display = 'none';
+        document.getElementById('view-posts').style.display = 'grid';
+      }
+      filterContent();
     }
 
-    function filterJobs() {
-      const query = (document.getElementById('search').value || '').toLowerCase().trim();
-      const cards = document.querySelectorAll('.job-card');
-      let visibleCount = 0;
+    function setRoleFilter(role, btn) {
+      activeRole = role;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      filterContent();
+    }
+
+    function filterContent() {
+      const q = (document.getElementById('search').value || '').toLowerCase().trim();
+      const activeContainer = currentView === 'jobs' ? document.getElementById('view-jobs') : document.getElementById('view-posts');
+      const cards = activeContainer.querySelectorAll('.card');
 
       cards.forEach(card => {
         const role = card.getAttribute('data-role');
         const title = card.getAttribute('data-title');
         const company = card.getAttribute('data-company');
-        const location = card.getAttribute('data-location');
 
-        const matchesCategory = (activeCategory === 'all') 
-          || (activeCategory === 'software_dev' && (role === 'default_software_dev' || role === 'software_dev'))
-          || (role === activeCategory);
+        const matchesRole = (activeRole === 'all') 
+          || (activeRole === 'software_dev' && (role === 'default_software_dev' || role === 'software_dev'))
+          || (role === activeRole);
 
-        const matchesQuery = !query || title.includes(query) || company.includes(query) || location.includes(query);
+        const matchesText = !q || title.includes(q) || company.includes(q) || card.innerText.toLowerCase().includes(q);
 
-        if (matchesCategory && matchesQuery) {
+        if (matchesRole && matchesText) {
           card.style.display = 'flex';
-          visibleCount++;
         } else {
           card.style.display = 'none';
         }
       });
-      document.getElementById('count-total').innerText = visibleCount;
     }
 
-    function copyLink(url) {
-      navigator.clipboard.writeText(url);
-      alert('Job apply link copied to clipboard!');
+    function copyText(text) {
+      navigator.clipboard.writeText(text);
+      alert('Copied to clipboard: ' + text);
     }
   </script>
 </body>
