@@ -1,5 +1,6 @@
 {
-  "timestamp": 1795978843042,
+  "timestamp": 1795980161497,
+  "totalRawInspected": 68,
   "verifiedJobs": [
     {
       "title": "Software Developer",
@@ -10,32 +11,32 @@
       "roleKey": "default_software_dev",
       "roleCategory": "Software Developer",
       "matchedResume": "SD.pdf",
-      "descriptionSnippet": "Jansoft Global\n\nSoftware Developer\n\nAhmedabad, Gujarat, India · 1 hour ago · Over 100 people clicked apply\n\nPromoted by hirer · Responses managed off LinkedIn\n\nRemote\nFull-time\nApply\nSave\nUse AI to assess how you fit\n\nShow match details\n\nTa...",
-      "verificationBadge": "Fresher / 0-2 Yrs"
+      "descriptionSnippet": "Jansoft Global\n\nSoftware Developer\n\nAhmedabad, Gujarat, India · 1 hour ago · Over 100 people clicked apply\n\nPromoted by hirer · Responses managed off LinkedIn\n\nRemote\nFull-time\nApply\nSave...",
+      "verificationBadge": "Verified 24h"
     },
     {
       "title": "Software Developer",
       "company": "Tracqd",
-      "location": "Nagpur, Maharashtra, India · 8 hours ago · Over 100 applicants",
-      "postedTime": "Nagpur, Maharashtra, India · 8 hours ago · Over 100 applicants",
+      "location": "Nagpur, Maharashtra, India · 9 hours ago · Over 100 applicants",
+      "postedTime": "Nagpur, Maharashtra, India · 9 hours ago · Over 100 applicants",
       "url": "https://www.linkedin.com/jobs/view/4494281365/",
       "roleKey": "ai_network",
       "roleCategory": "AI & NOC Engineer",
       "matchedResume": "Ai_cv.pdf",
-      "descriptionSnippet": "Tracqd\n\nSoftware Developer\n\nNagpur, Maharashtra, India · 8 hours ago · Over 100 applicants\n\nPromoted by hirer · No response insights available yet\n\nRemote\nFull-time\nEasy Apply\nSave\nUse AI to assess how you fit\n\nShow match details\n\nTailor my...",
-      "verificationBadge": "Fresher / 0-2 Yrs"
+      "descriptionSnippet": "Tracqd\n\nSoftware Developer\n\nNagpur, Maharashtra, India · 9 hours ago · Over 100 applicants\n\nPromoted by hirer · No response insights available yet\n\nRemote\nFull-time\nEasy Apply\nSave...",
+      "verificationBadge": "Verified 24h"
     },
     {
       "title": "React Native Developer",
       "company": "AstroKarma",
-      "location": "Gurugram, Haryana, India · 12 hours ago · Over 100 applicants",
-      "postedTime": "Gurugram, Haryana, India · 12 hours ago · Over 100 applicants",
+      "location": "Gurugram, Haryana, India · 13 hours ago · Over 100 applicants",
+      "postedTime": "Gurugram, Haryana, India · 13 hours ago · Over 100 applicants",
       "url": "https://www.linkedin.com/jobs/view/4495607310/",
       "roleKey": "full_stack",
       "roleCategory": "Full Stack Developer",
       "matchedResume": "full_stack.pdf",
-      "descriptionSnippet": "AstroKarma\n\nReact Native Developer\n\nGurugram, Haryana, India · 12 hours ago · Over 100 applicants\n\nPromoted by hirer · No response insights available yet\n\nOn-site\nEasy Apply\nSave\nUse AI to assess how you fit\n\nShow match details\n\nTailor my r...",
-      "verificationBadge": "Fresher / 0-2 Yrs"
+      "descriptionSnippet": "AstroKarma\n\nReact Native Developer\n\nGurugram, Haryana, India · 13 hours ago · Over 100 applicants\n\nPromoted by hirer · No response insights available yet\n\nOn-site\nEasy Apply\nSave...",
+      "verificationBadge": "Verified 24h"
     },
     {
       "title": "Frontend Developer",
@@ -46,8 +47,8 @@
       "roleKey": "full_stack",
       "roleCategory": "Full Stack Developer",
       "matchedResume": "full_stack.pdf",
-      "descriptionSnippet": "XZerate AI\n\nFrontend Developer\n\nDelhi, India · 6 hours ago · Over 100 applicants\n\nPromoted by hirer · No response insights available yet\n\nRemote\nFull-time\nEasy Apply\nSave\nUse AI to assess how you fit\n\nShow match details\n\nTailor my resume\n\nC...",
-      "verificationBadge": "Fresher / 0-2 Yrs"
+      "descriptionSnippet": "XZerate AI\n\nFrontend Developer\n\nDelhi, India · 6 hours ago · Over 100 applicants\n\nPromoted by hirer · No response insights available yet\n\nRemote\nFull-time...",
+      "verificationBadge": "Verified 24h"
     },
     {
       "title": "Software Development Intern",
@@ -58,7 +59,7 @@
       "roleKey": "ai_network",
       "roleCategory": "AI & NOC Engineer",
       "matchedResume": "Ai_cv.pdf",
-      "descriptionSnippet": "Tracqd\n\nSoftware Development Intern\n\nMumbai, Maharashtra, India · 13 hours ago · Over 100 applicants\n\nPromoted by hirer · No response insights available yet\n\nRemote\nInternship\nEasy Apply\nSave\nUse AI to assess how you fit\n\nShow match details...",
+      "descriptionSnippet": "Tracqd\n\nSoftware Development Intern\n\nMumbai, Maharashtra, India · 13 hours ago · Over 100 applicants\n\nPromoted by hirer · No response insights available yet\n\nRemote\nInternship\nEasy Apply\nSave...",
       "verificationBadge": "Fresher / 0-2 Yrs"
     }
   ],
@@ -66,28 +67,50 @@
     {
       "author": "Dipak Prajapati",
       "headline": "Lead at AurelionGlobal",
-      "time": "59m •",
-      "snippet": "Dipak Prajapati\n\n \n • 3rd+\n\nLead at AurelionGlobal\n\n59m • \n\nFollow\n\n🚨 FRESHERS — YOUR FIRST TECH OPPORTUNITY COULD BE HERE! 🚀\nGraduated in 2024, 2025, or 2026 and looking for your first Software Developer role?\n\n👉 We’re Hiring!\n\nIf you have the skills, the curiosity, and the willingness to learn ...",
-      "emails": [],
-      "applyLink": "",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Dipak%20Prajapati",
-      "applyUrl": "",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Dipak%20Prajapati"
-    },
-    {
-      "author": "Dipak Prajapati",
-      "headline": "Lead at AurelionGlobal",
       "time": "1h •",
       "snippet": "Dipak Prajapati\n\n \n • 3rd+\n\nLead at AurelionGlobal\n\n1h • \n\nFollow\n\n🚨 FRESHERS — YOUR FIRST TECH OPPORTUNITY COULD BE HERE! 🚀\nGraduated in 2024, 2025, or 2026 and looking for your first Software Developer role?\n\n👉 We’re Hiring!\n\nIf you have the skills, the curiosity, and the willingness to learn —...",
       "emails": [],
-      "applyLink": "",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Dipak%20Prajapati",
+      "authorUrl": "https://www.linkedin.com/in/dipak-prajapati-643032372/",
+      "postActivityUrl": "https://www.linkedin.com/in/dipak-prajapati-643032372/recent-activity/all/",
       "applyUrl": "",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Dipak%20Prajapati"
+      "roleKey": "java",
+      "matchedResume": "rajeev_java.pdf"
+    },
+    {
+      "author": "Sachin Kadam",
+      "headline": "Looking for a better job opportunity in IT? Explore multiple openings with Leading Companies, MNCs & IT Firms!",
+      "time": "11m •",
+      "snippet": "Sachin Kadam\n\n • 3rd+\n\nProfessional Paid Services & Placement Assistance: • Oracle DBA • Data Science • Python & Java Development • .NET Framework • AWS Cloud\n\n11m • \n\nFollow\n\nIT JOB OPPORTUNITIES – HIRING NOW! 🚀\n\n🔥 Your IT Career Starts Here! 🔥\nLooking for a better job opportunity in IT? Explore...",
+      "emails": [],
+      "authorUrl": "https://www.linkedin.com/in/sachin-kadam-499756181/",
+      "postActivityUrl": "https://www.linkedin.com/in/sachin-kadam-499756181/recent-activity/all/",
+      "applyUrl": "",
+      "roleKey": "java",
+      "matchedResume": "rajeev_java.pdf"
+    },
+    {
+      "author": "The Open Bug",
+      "headline": "4m •",
+      "time": "4m •",
+      "snippet": "The Open Bug\n\n4m • \n\nFollow\n\n🚀 Hiring Alert | NTT DATA – Associate Software Development Engineer\n\nNTT DATA is hiring entry-level candidates for its software development team in Hyderabad.\n\n📍 Location: Hyderabad, Telangana, India\n🎓 Qualification: Bachelor’s Degree in Computer Science, Engineering ...",
+      "emails": [],
+      "authorUrl": "https://www.linkedin.com/company/theopenbug/",
+      "postActivityUrl": "https://www.linkedin.com/company/theopenbug//posts/",
+      "applyUrl": "https://lnkd.in/g6WKvB8G",
+      "roleKey": "java",
+      "matchedResume": "rajeev_java.pdf"
+    },
+    {
+      "author": "Dynamite Webtech",
+      "headline": "✅ HR Internship",
+      "time": "1h •",
+      "snippet": "Dynamite Webtech\n\n1h • \n\nFollow\n\nRemote Internships 2026 | Online Internship for Students | Freshers Hiring India\r\nGet hands-on experience with a Virtual Internship. Applications are officially open.\r\n\r\n✅ Data Analytics Internship\r\n✅ Python Development Internship\r\n✅ Web Development Internship\r\n✅ HR ...",
+      "emails": [],
+      "authorUrl": "https://www.linkedin.com/company/dynamitewebtech/",
+      "postActivityUrl": "https://www.linkedin.com/company/dynamitewebtech//posts/",
+      "applyUrl": "https://lnkd.in/es9C4VMU",
+      "roleKey": "java",
+      "matchedResume": "rajeev_java.pdf"
     },
     {
       "author": "Haronex Technology Private Limited",
@@ -97,12 +120,11 @@
       "emails": [
         "hr@haronex.com"
       ],
-      "applyLink": "",
-      "roleKey": "flutter",
-      "matchedResume": "flutter_cv.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Haronex%20Technology%20Private%20Limited",
+      "authorUrl": "https://www.linkedin.com/company/haronex-technology/",
+      "postActivityUrl": "https://www.linkedin.com/company/haronex-technology//posts/",
       "applyUrl": "",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Haronex%20Technology%20Private%20Limited"
+      "roleKey": "flutter",
+      "matchedResume": "flutter_cv.pdf"
     },
     {
       "author": "JYOTI PRASAD TRIPATHY",
@@ -112,12 +134,11 @@
       "emails": [
         "hr@infotattvabusinesssolutions.com"
       ],
-      "applyLink": "https://lnkd.in/dRK5gKRB",
-      "roleKey": "flutter",
-      "matchedResume": "flutter_cv.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=JYOTI%20PRASAD%20TRIPATHY",
+      "authorUrl": "https://www.linkedin.com/in/jyoti-prasad-tripathy-1a965a172/",
+      "postActivityUrl": "https://www.linkedin.com/in/jyoti-prasad-tripathy-1a965a172/recent-activity/all/",
       "applyUrl": "https://lnkd.in/dRK5gKRB",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=JYOTI%20PRASAD%20TRIPATHY"
+      "roleKey": "flutter",
+      "matchedResume": "flutter_cv.pdf"
     },
     {
       "author": "Md. Rohan Islam",
@@ -127,40 +148,11 @@
       "emails": [
         "career@atilimited.net"
       ],
-      "applyLink": "",
+      "authorUrl": "https://www.linkedin.com/in/rohan-rushoo/",
+      "postActivityUrl": "https://www.linkedin.com/in/rohan-rushoo/recent-activity/all/",
+      "applyUrl": "",
       "roleKey": "flutter",
-      "matchedResume": "flutter_cv.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Md.%20Rohan%20Islam",
-      "applyUrl": "",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Md.%20Rohan%20Islam"
-    },
-    {
-      "author": "Dynamite Webtech",
-      "headline": "✅ HR Internship",
-      "time": "44m •",
-      "snippet": "Dynamite Webtech\n\n44m • \n\nFollow\n\nRemote Internships 2026 | Online Internship for Students | Freshers Hiring India\n\nGet hands-on experience with a Virtual Internship. Applications are officially open.\n\n\n\n✅ Data Analytics Internship\n\n✅ Python Development Internship\n\n✅ Web Development Internship\n\n✅ HR...",
-      "emails": [],
-      "applyLink": "https://lnkd.in/es9C4VMU",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Dynamite%20Webtech",
-      "applyUrl": "https://dynamitewebtech.in/Intern",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Dynamite%20Webtech"
-    },
-    {
-      "author": "Soumya sundar Mohapatra",
-      "headline": "• 2nd",
-      "time": "1h •",
-      "snippet": "Soumya sundar Mohapatra\n\n \n • 2nd\n\nSDE-1 @ Ushabati Services | React Native, NestJS, Node.js | Real-Time Systems (WebRTC, Socket.IO) | AWS, Docker\n\n1h • \n\nFollow\n\n🚀 We're Hiring: Junior Full-Stack Developer!\n\nUshabati Services is looking for a motivated and passionate Junior Full-Stack Developer to...",
-      "emails": [
-        "soumyasundarmohapatra@gmail.com"
-      ],
-      "applyLink": "",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Soumya%20sundar%20Mohapatra",
-      "applyUrl": "",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Soumya%20sundar%20Mohapatra"
+      "matchedResume": "flutter_cv.pdf"
     },
     {
       "author": "Abhijeet Shah",
@@ -170,12 +162,11 @@
       "emails": [
         "jiifto25@gmail.com"
       ],
-      "applyLink": "https://jiifto.in/",
-      "roleKey": "flutter",
-      "matchedResume": "flutter_cv.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Abhijeet%20Shah",
+      "authorUrl": "https://www.linkedin.com/in/abhijeet-shah-8b713322a/",
+      "postActivityUrl": "https://www.linkedin.com/in/abhijeet-shah-8b713322a/recent-activity/all/",
       "applyUrl": "https://jiifto.in/",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Abhijeet%20Shah"
+      "roleKey": "flutter",
+      "matchedResume": "flutter_cv.pdf"
     },
     {
       "author": "Boost Pack",
@@ -183,77 +174,51 @@
       "time": "1h •",
       "snippet": "Boost Pack\n\n1h • \n\nFollow\n\n🚀 We're Hiring | Intern Web Developer\n\n\nAre you passionate about web development and eager to gain practical experience? brainBooster Studio is looking for enthusiastic and motivated Intern Web Developers to join their team!\n\n💻 Responsibilities:\nAssist in developing and ...",
       "emails": [],
-      "applyLink": "https://lnkd.in/g72WJZ6x",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Boost%20Pack",
+      "authorUrl": "https://www.linkedin.com/company/boostpack01/",
+      "postActivityUrl": "https://www.linkedin.com/company/boostpack01//posts/",
       "applyUrl": "https://lnkd.in/g72WJZ6x",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Boost%20Pack"
-    },
-    {
-      "author": "Recruitment Hub",
-      "headline": "1h •",
-      "time": "1h •",
-      "snippet": "Recruitment Hub\n\n1h • \n\nFollow\n\n🚀 We're Hiring | Intern Web Developer\n\n\nAre you passionate about web development and eager to gain practical experience? brainBooster Studio is looking for enthusiastic and motivated Intern Web Developers to join their team!\n\n💻 Responsibilities:\nAssist in developing...",
-      "emails": [],
-      "applyLink": "https://lnkd.in/g72WJZ6x",
       "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Recruitment%20Hub",
-      "applyUrl": "https://lnkd.in/g72WJZ6x",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Recruitment%20Hub"
+      "matchedResume": "rajeev_java.pdf"
     },
     {
-      "author": "Houda Zitouni",
-      "headline": "• 3rd+",
+      "author": "Soumya sundar Mohapatra",
+      "headline": "• 2nd",
       "time": "1h •",
-      "snippet": "Houda Zitouni\n\n • 3rd+\n\nJunior Full Stack Developer | React.js, Node.js, Laravel, Python & AI-Powered Development\n\n1h • \n\nFollow\n\n🚀 Week 3 of my remote web development internship at @SkillMe is done! Here's my milestone for 'WeatherNow: City Weather Dashboard'.\nWhat I did in Week 3:\n• Integrated th...",
-      "emails": [],
-      "applyLink": "https://lnkd.in/eaiUNZfn",
-      "roleKey": "full_stack",
-      "matchedResume": "full_stack.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Houda%20Zitouni",
-      "applyUrl": "https://lnkd.in/eaiUNZfn",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Houda%20Zitouni"
-    },
-    {
-      "author": "POLAMREDDY AJAY KUMAR",
-      "headline": "• 3rd+",
-      "time": "2h •",
-      "snippet": "POLAMREDDY AJAY KUMAR\n\n \n • 3rd+\n\nMCA Student | AI-Assisted Web Developer | Full-Stack Web Development | Generative AI | Prompt Engineering | Building AI-Powered Applications\n\n2h • \n\nFollow\n\n🚀 Week 3 of my remote web development internship at @SkillMe is done! Here's my milestone for 'WeatherNow: C...",
-      "emails": [],
-      "applyLink": "https://lnkd.in/d9CiYs-v",
-      "roleKey": "ai_network",
-      "matchedResume": "Ai_cv.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=POLAMREDDY%20AJAY%20KUMAR",
-      "applyUrl": "https://lnkd.in/d9CiYs-v",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=POLAMREDDY%20AJAY%20KUMAR"
-    },
-    {
-      "author": "Getshiya Suresh",
-      "headline": "• 3rd+",
-      "time": "2h •",
-      "snippet": "Getshiya Suresh\n\n • 3rd+\n\nB.Tech (IT) Student | Aspiring professional | Technology  Enthusiast  | Passionate Learner|\n\n2h • \n\nFollow\n\n🚀 Week 1 of my remote web development internship at @SkillMe is done! Here's my milestone for 'WeatherNow: City Weather Dashboard'.\n\nWhat I did in Week 1:\n• Designed...",
-      "emails": [],
-      "applyLink": "https://lnkd.in/gM4KR7jE",
-      "roleKey": "default_software_dev",
-      "matchedResume": "SD.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Getshiya%20Suresh",
-      "applyUrl": "https://lnkd.in/gM4KR7jE",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Getshiya%20Suresh"
-    },
-    {
-      "author": "Dynamite Webtech",
-      "headline": "🔹 HR Executive Internship",
-      "time": "2h •",
-      "snippet": "Dynamite Webtech\n\n2h • \n\nFollow\n\nHiring Interns 2026 | Paid Remote Internship India | Software Developer Intern\r\nKickstart your tech career with a Work From Home Internship program for freshers.\r\n\r\n🔹 HR Executive Internship\r\n🔹 Full Stack Development Internship\r\n🔹 Content Writer Internship\r\n🔹 Pyt...",
-      "emails": [],
-      "applyLink": "https://lnkd.in/es9C4VMU",
+      "snippet": "Soumya sundar Mohapatra\n\n \n • 2nd\n\nSDE-1 @ Ushabati Services | React Native, NestJS, Node.js | Real-Time Systems (WebRTC, Socket.IO) | AWS, Docker\n\n1h • \n\nFollow\n\n🚀 We're Hiring: Junior Full-Stack Developer!\n\nUshabati Services is looking for a motivated and passionate Junior Full-Stack Developer to...",
+      "emails": [
+        "soumyasundarmohapatra@gmail.com"
+      ],
+      "authorUrl": "https://www.linkedin.com/in/soumya-sundar-mohapatra-a59053265/",
+      "postActivityUrl": "https://www.linkedin.com/in/soumya-sundar-mohapatra-a59053265/recent-activity/all/",
+      "applyUrl": "",
       "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf",
-      "authorUrl": "https://www.linkedin.com/search/results/all/?keywords=Dynamite%20Webtech",
-      "applyUrl": "https://dynamitewebtech.in/Intern",
-      "postActivityUrl": "https://www.linkedin.com/search/results/all/?keywords=Dynamite%20Webtech"
+      "matchedResume": "rajeev_java.pdf"
+    },
+    {
+      "author": "Gowtham K",
+      "headline": "Aspiring Full Stack Developer learning React, JavaScript, Node.js, and MongoDB, focused on building user-friendly web applications, improving skills through projects, and growing through real-world development experience",
+      "time": "3h •",
+      "snippet": "Gowtham K\n\n \n • 3rd+\n\nAspiring Full Stack Developer learning React, JavaScript, Node.js, and MongoDB, focused on building user-friendly web applications, improving skills through projects, and growing through real-world development experience\n\n3h • \n\nFollow\n\nI've been noticing something in the junio...",
+      "emails": [],
+      "authorUrl": "https://www.linkedin.com/in/k-gowtham-dev/",
+      "postActivityUrl": "https://www.linkedin.com/in/k-gowtham-dev/recent-activity/all/",
+      "applyUrl": "",
+      "roleKey": "java",
+      "matchedResume": "rajeev_java.pdf"
+    },
+    {
+      "author": "Ayushman Pattanayak",
+      "headline": "Founder & CEO @Convico.AI",
+      "time": "4h •",
+      "snippet": "Ayushman Pattanayak\n\n \n • 3rd+\n\nFounder & CEO @Convico.AI\n\n4h • \n\nFollow\n\n🚀 Hiring: React Native Developer Intern\n\nCONVICO.AI NEXUS LABS is looking for technically curious students and freshers who understand both mobile development and backend integration.\n\nRequired Skills:\n\nReact Native and TypeS...",
+      "emails": [
+        "hr@convico.in"
+      ],
+      "authorUrl": "https://www.linkedin.com/in/ayushmanpatanayak/",
+      "postActivityUrl": "https://www.linkedin.com/in/ayushmanpatanayak/recent-activity/all/",
+      "applyUrl": "",
+      "roleKey": "flutter",
+      "matchedResume": "flutter_cv.pdf"
     }
   ]
 }
