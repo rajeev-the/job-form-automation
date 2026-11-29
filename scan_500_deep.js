@@ -330,6 +330,9 @@ async function run500DeepScan() {
     await dashPage.reload();
     console.log(`🖥️  Reloaded Dashboard in Chrome!`);
   }
+
+  browser.disconnect();
+  process.exit(0);
 }
 
 run500DeepScan().catch(err => {
