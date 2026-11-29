@@ -278,6 +278,14 @@
     .btn-primary:hover {
       background: var(--primary-hover);
     }
+    .btn-linkedin {
+      background: #0a66c2;
+      color: #ffffff;
+      border: none;
+    }
+    .btn-linkedin:hover {
+      background: #004182;
+    }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.05);
       color: var(--text);
@@ -385,7 +393,7 @@ Ta...</div>
           </div>
           <div class="card-actions">
             <a href="https://www.linkedin.com/jobs/view/4494283802/" target="_blank" class="btn btn-primary">Apply Now &rarr;</a>
-            <button onclick="copyText('https://www.linkedin.com/jobs/view/4494283802/')" class="btn btn-secondary">Copy Link</button>
+            <button onclick="copyToClipboard('https://www.linkedin.com/jobs/view/4494283802/', this, 'Link Copied!')" class="btn btn-secondary">Copy Link</button>
           </div>
         </div>
       
@@ -422,7 +430,7 @@ Tailor my...</div>
           </div>
           <div class="card-actions">
             <a href="https://www.linkedin.com/jobs/view/4494281365/" target="_blank" class="btn btn-primary">Apply Now &rarr;</a>
-            <button onclick="copyText('https://www.linkedin.com/jobs/view/4494281365/')" class="btn btn-secondary">Copy Link</button>
+            <button onclick="copyToClipboard('https://www.linkedin.com/jobs/view/4494281365/', this, 'Link Copied!')" class="btn btn-secondary">Copy Link</button>
           </div>
         </div>
       
@@ -458,7 +466,7 @@ Tailor my r...</div>
           </div>
           <div class="card-actions">
             <a href="https://www.linkedin.com/jobs/view/4495607310/" target="_blank" class="btn btn-primary">Apply Now &rarr;</a>
-            <button onclick="copyText('https://www.linkedin.com/jobs/view/4495607310/')" class="btn btn-secondary">Copy Link</button>
+            <button onclick="copyToClipboard('https://www.linkedin.com/jobs/view/4495607310/', this, 'Link Copied!')" class="btn btn-secondary">Copy Link</button>
           </div>
         </div>
       
@@ -497,7 +505,7 @@ C...</div>
           </div>
           <div class="card-actions">
             <a href="https://www.linkedin.com/jobs/view/4494274838/" target="_blank" class="btn btn-primary">Apply Now &rarr;</a>
-            <button onclick="copyText('https://www.linkedin.com/jobs/view/4494274838/')" class="btn btn-secondary">Copy Link</button>
+            <button onclick="copyToClipboard('https://www.linkedin.com/jobs/view/4494274838/', this, 'Link Copied!')" class="btn btn-secondary">Copy Link</button>
           </div>
         </div>
       
@@ -532,7 +540,7 @@ Show match details...</div>
           </div>
           <div class="card-actions">
             <a href="https://www.linkedin.com/jobs/view/4494258577/" target="_blank" class="btn btn-primary">Apply Now &rarr;</a>
-            <button onclick="copyText('https://www.linkedin.com/jobs/view/4494258577/')" class="btn btn-secondary">Copy Link</button>
+            <button onclick="copyToClipboard('https://www.linkedin.com/jobs/view/4494258577/', this, 'Link Copied!')" class="btn btn-secondary">Copy Link</button>
           </div>
         </div>
       
@@ -569,14 +577,17 @@ If you have the skills, the curiosity, and the willingness to learn ...</div>
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; rajeev_java.pdf</span>
               
+              
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" style="flex-wrap: wrap;">
             
-            <button onclick="copyText('')" class="btn btn-secondary">Copy Post Link</button>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Dipak%20Prajapati" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Dipak%20Prajapati', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="java" data-title="dipak prajapati" data-company="lead at aurelionglobal" data-location="india">
           <div>
             <h3 class="card-title">Dipak Prajapati</h3>
@@ -605,14 +616,17 @@ If you have the skills, the curiosity, and the willingness to learn —...</div>
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; rajeev_java.pdf</span>
               
+              
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" style="flex-wrap: wrap;">
             
-            <button onclick="copyText('')" class="btn btn-secondary">Copy Post Link</button>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Dipak%20Prajapati" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Dipak%20Prajapati', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="flutter" data-title="haronex technology private limited" data-company="👉 send your updated cv / resume to: hr@haronex.com" data-location="india">
           <div>
             <h3 class="card-title">Haronex Technology Private Limited</h3>
@@ -633,14 +647,17 @@ Are you ready to kickstart your career with real-world experience, hands-on lear
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; flutter_cv.pdf</span>
               <span class="tag tag-email">&#9993; hr@haronex.com</span>
+              
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" style="flex-wrap: wrap;">
             
-            <button onclick="copyText('hr@haronex.com')" class="btn btn-secondary">Copy Email</button>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Haronex%20Technology%20Private%20Limited" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            <button onclick="copyToClipboard('hr@haronex.com', this, 'Email Copied!')" class="btn btn-secondary" title="Copy recruiter email address">&#128203; Copy Email</button>
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Haronex%20Technology%20Private%20Limited', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="flutter" data-title="jyoti prasad tripathy" data-company="managing director & ceo at infotattva business solutions opc private limited & technical head at utkal odr ex manager- ericcson global , tech manager- tech data advance solutions (us) project, ex project coordinator vi" data-location="india">
           <div>
             <h3 class="card-title">JYOTI PRASAD TRIPATHY</h3>
@@ -666,14 +683,17 @@ Flutter / React ...</div>
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; flutter_cv.pdf</span>
               <span class="tag tag-email">&#9993; hr@infotattvabusinesssolutions.com</span>
+              <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://lnkd.in/dRK5gKRB" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>
-            <button onclick="copyText('hr@infotattvabusinesssolutions.com')" class="btn btn-secondary">Copy Email</button>
+          <div class="card-actions" style="flex-wrap: wrap;">
+            <a href="https://lnkd.in/dRK5gKRB" target="_blank" class="btn btn-primary" title="Open external job application link">Apply via Form / Site &rarr;</a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=JYOTI%20PRASAD%20TRIPATHY" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            <button onclick="copyToClipboard('hr@infotattvabusinesssolutions.com', this, 'Email Copied!')" class="btn btn-secondary" title="Copy recruiter email address">&#128203; Copy Email</button>
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=JYOTI%20PRASAD%20TRIPATHY', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="flutter" data-title="md. rohan islam" data-company="• 3rd+" data-location="india">
           <div>
             <h3 class="card-title">Md. Rohan Islam</h3>
@@ -698,14 +718,17 @@ If anyone in my contact list knows Flutter, Sp...</div>
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; flutter_cv.pdf</span>
               <span class="tag tag-email">&#9993; career@atilimited.net</span>
+              
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" style="flex-wrap: wrap;">
             
-            <button onclick="copyText('career@atilimited.net')" class="btn btn-secondary">Copy Email</button>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Md.%20Rohan%20Islam" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            <button onclick="copyToClipboard('career@atilimited.net', this, 'Email Copied!')" class="btn btn-secondary" title="Copy recruiter email address">&#128203; Copy Email</button>
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Md.%20Rohan%20Islam', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="java" data-title="dynamite webtech" data-company="✅ hr internship" data-location="india">
           <div>
             <h3 class="card-title">Dynamite Webtech</h3>
@@ -736,14 +759,17 @@ Get hands-on experience with a Virtual Internship. Applications are officially o
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; rajeev_java.pdf</span>
               
+              <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://lnkd.in/es9C4VMU" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>
-            <button onclick="copyText('')" class="btn btn-secondary">Copy Post Link</button>
+          <div class="card-actions" style="flex-wrap: wrap;">
+            <a href="https://dynamitewebtech.in/Intern" target="_blank" class="btn btn-primary" title="Open external job application link">Apply via Form / Site &rarr;</a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Dynamite%20Webtech" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Dynamite%20Webtech', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="java" data-title="soumya sundar mohapatra" data-company="• 2nd" data-location="india">
           <div>
             <h3 class="card-title">Soumya sundar Mohapatra</h3>
@@ -769,14 +795,17 @@ Ushabati Services is looking for a motivated and passionate Junior Full-Stack De
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; rajeev_java.pdf</span>
               <span class="tag tag-email">&#9993; soumyasundarmohapatra@gmail.com</span>
+              
             </div>
           </div>
-          <div class="card-actions">
+          <div class="card-actions" style="flex-wrap: wrap;">
             
-            <button onclick="copyText('soumyasundarmohapatra@gmail.com')" class="btn btn-secondary">Copy Email</button>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Soumya%20sundar%20Mohapatra" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            <button onclick="copyToClipboard('soumyasundarmohapatra@gmail.com', this, 'Email Copied!')" class="btn btn-secondary" title="Copy recruiter email address">&#128203; Copy Email</button>
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Soumya%20sundar%20Mohapatra', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="flutter" data-title="abhijeet shah" data-company="founder | jiifto – trendy jewellery & premium beauty hub | empowering style & confidence" data-location="india">
           <div>
             <h3 class="card-title">Abhijeet Shah</h3>
@@ -804,14 +833,17 @@ Are you passionate about coding, AI, and building innovative digital products? J
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; flutter_cv.pdf</span>
               <span class="tag tag-email">&#9993; jiifto25@gmail.com</span>
+              <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://jiifto.in/" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>
-            <button onclick="copyText('jiifto25@gmail.com')" class="btn btn-secondary">Copy Email</button>
+          <div class="card-actions" style="flex-wrap: wrap;">
+            <a href="https://jiifto.in/" target="_blank" class="btn btn-primary" title="Open external job application link">Apply via Form / Site &rarr;</a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Abhijeet%20Shah" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            <button onclick="copyToClipboard('jiifto25@gmail.com', this, 'Email Copied!')" class="btn btn-secondary" title="Copy recruiter email address">&#128203; Copy Email</button>
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Abhijeet%20Shah', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="java" data-title="boost pack" data-company="1h •" data-location="india">
           <div>
             <h3 class="card-title">Boost Pack</h3>
@@ -836,14 +868,17 @@ Assist in developing and ...</div>
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; rajeev_java.pdf</span>
               
+              <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://lnkd.in/g72WJZ6x" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>
-            <button onclick="copyText('')" class="btn btn-secondary">Copy Post Link</button>
+          <div class="card-actions" style="flex-wrap: wrap;">
+            <a href="https://lnkd.in/g72WJZ6x" target="_blank" class="btn btn-primary" title="Open external job application link">Apply via Form / Site &rarr;</a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Boost%20Pack" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Boost%20Pack', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="java" data-title="recruitment hub" data-company="1h •" data-location="india">
           <div>
             <h3 class="card-title">Recruitment Hub</h3>
@@ -868,14 +903,17 @@ Assist in developing...</div>
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; rajeev_java.pdf</span>
               
+              <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://lnkd.in/g72WJZ6x" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>
-            <button onclick="copyText('')" class="btn btn-secondary">Copy Post Link</button>
+          <div class="card-actions" style="flex-wrap: wrap;">
+            <a href="https://lnkd.in/g72WJZ6x" target="_blank" class="btn btn-primary" title="Open external job application link">Apply via Form / Site &rarr;</a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Recruitment%20Hub" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Recruitment%20Hub', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="full_stack" data-title="houda zitouni" data-company="• 3rd+" data-location="india">
           <div>
             <h3 class="card-title">Houda Zitouni</h3>
@@ -900,14 +938,17 @@ What I did in Week 3:
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; full_stack.pdf</span>
               
+              <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://lnkd.in/eaiUNZfn" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>
-            <button onclick="copyText('')" class="btn btn-secondary">Copy Post Link</button>
+          <div class="card-actions" style="flex-wrap: wrap;">
+            <a href="https://lnkd.in/eaiUNZfn" target="_blank" class="btn btn-primary" title="Open external job application link">Apply via Form / Site &rarr;</a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Houda%20Zitouni" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Houda%20Zitouni', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="ai_network" data-title="polamreddy ajay kumar" data-company="• 3rd+" data-location="india">
           <div>
             <h3 class="card-title">POLAMREDDY AJAY KUMAR</h3>
@@ -931,14 +972,17 @@ Follow
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; Ai_cv.pdf</span>
               
+              <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://lnkd.in/d9CiYs-v" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>
-            <button onclick="copyText('')" class="btn btn-secondary">Copy Post Link</button>
+          <div class="card-actions" style="flex-wrap: wrap;">
+            <a href="https://lnkd.in/d9CiYs-v" target="_blank" class="btn btn-primary" title="Open external job application link">Apply via Form / Site &rarr;</a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=POLAMREDDY%20AJAY%20KUMAR" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=POLAMREDDY%20AJAY%20KUMAR', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="default_software_dev" data-title="getshiya suresh" data-company="• 3rd+" data-location="india">
           <div>
             <h3 class="card-title">Getshiya Suresh</h3>
@@ -964,14 +1008,17 @@ What I did in Week 1:
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; SD.pdf</span>
               
+              <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://lnkd.in/gM4KR7jE" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>
-            <button onclick="copyText('')" class="btn btn-secondary">Copy Post Link</button>
+          <div class="card-actions" style="flex-wrap: wrap;">
+            <a href="https://lnkd.in/gM4KR7jE" target="_blank" class="btn btn-primary" title="Open external job application link">Apply via Form / Site &rarr;</a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Getshiya%20Suresh" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Getshiya%20Suresh', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
         <div class="card post-card" data-role="java" data-title="dynamite webtech" data-company="🔹 hr executive internship" data-location="india">
           <div>
             <h3 class="card-title">Dynamite Webtech</h3>
@@ -996,14 +1043,17 @@ Kickstart your tech career with a Work From Home Internship program for freshers
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; rajeev_java.pdf</span>
               
+              <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
           </div>
-          <div class="card-actions">
-            <a href="https://lnkd.in/es9C4VMU" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>
-            <button onclick="copyText('')" class="btn btn-secondary">Copy Post Link</button>
+          <div class="card-actions" style="flex-wrap: wrap;">
+            <a href="https://dynamitewebtech.in/Intern" target="_blank" class="btn btn-primary" title="Open external job application link">Apply via Form / Site &rarr;</a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Dynamite%20Webtech" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>
+            
+            <button onclick="copyToClipboard('https://www.linkedin.com/search/results/all/?keywords=Dynamite%20Webtech', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      
+        
     </div>
   </div>
 
@@ -1057,9 +1107,49 @@ Kickstart your tech career with a Work From Home Internship program for freshers
       });
     }
 
-    function copyText(text) {
-      navigator.clipboard.writeText(text);
-      alert('Copied to clipboard: ' + text);
+    function copyToClipboard(text, btn, successLabel = 'Copied!') {
+      if (!text || text.trim() === '') {
+        alert('No link or email available to copy for this item.');
+        return;
+      }
+      const originalHtml = btn.innerHTML;
+      const setSuccess = () => {
+        btn.innerHTML = '&#10004; ' + successLabel;
+        btn.style.background = '#10b981';
+        btn.style.color = '#ffffff';
+        btn.style.borderColor = '#10b981';
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(setSuccess).catch(() => fallbackCopy(text, setSuccess));
+      } else {
+        fallbackCopy(text, setSuccess);
+      }
+
+      function fallbackCopy(val, callback) {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          callback();
+        } catch (err) {
+          prompt('Copy manually with Ctrl+C / Cmd+C:', val);
+        }
+        document.body.removeChild(ta);
+      }
     }
   </script>
 </body>

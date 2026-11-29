@@ -251,7 +251,7 @@ async function scanFeedPosts(page) {
 
         feedMarkers.forEach(marker => {
           let p = marker;
-          for (let i = 0; i < 4; i++) {
+          for (let i = 0; i < 5; i++) {
             if (!p.parentElement || p.parentElement.tagName === 'MAIN' || p.parentElement.tagName === 'BODY') break;
             p = p.parentElement;
           }
@@ -261,11 +261,39 @@ async function scanFeedPosts(page) {
 
           if (lines.length >= 3 && fullText.length > 50) {
             const author = lines[0];
-            const headline = lines.find(l => /recruiter|talent|hr|founder|co-founder|lead|ceo|manager/i.test(l)) || lines[1] || 'Hiring Manager';
+            const headline = lines.find(l => /recruiter|talent|hr|founder|co-founder|lead|ceo|manager|partner/i.test(l)) || lines[1] || 'Hiring Manager';
             const time = lines.find(l => /^\d+[smhd]\b/i.test(l) || /ago|minutes|hours/i.test(l)) || '< 24h ago';
 
+            // Find author profile link on LinkedIn
+            const authorAnchor = p.querySelector('a[href*="/in/"], a[href*="/company/"]');
+            let authorUrl = authorAnchor ? authorAnchor.href.split('?')[0] : '';
+            let postActivityUrl = '';
+            if (authorUrl) {
+              if (authorUrl.includes('/in/')) {
+                postActivityUrl = authorUrl.replace(/\/$/, '') + '/recent-activity/all/';
+              } else if (authorUrl.includes('/company/')) {
+                postActivityUrl = authorUrl.replace(/\/$/, '') + '/posts/';
+              }
+            }
+
+            // Find emails
             const emails = fullText.match(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g) || [];
-            const links = (fullText.match(/https?:\/\/[^\s]+/g) || []).filter(u => !u.includes('static.licdn') && !u.includes('emoji'));
+
+            // Find external application / forms links
+            const rawLinks = fullText.match(/https?:\/\/[^\s]+/g) || [];
+            let cleanApplyUrl = '';
+            for (let u of rawLinks) {
+              // Strip trailing punctuation like . , ) ] " '
+              u = u.replace(/[.,)\]"'>]+$/, '').trim();
+              if (u.includes('safety/go/?url=')) {
+                const m = u.match(/url=([^&]+)/);
+                if (m) u = decodeURIComponent(m[1]);
+              }
+              if (!u.includes('static.licdn') && !u.includes('emoji') && !u.includes('licdn.com') && !u.endsWith('B.Sc') && !u.endsWith('B.E') && !u.endsWith('B.Tech')) {
+                cleanApplyUrl = u;
+                break;
+              }
+            }
 
             list.push({
               author,
@@ -273,7 +301,9 @@ async function scanFeedPosts(page) {
               time,
               text: fullText,
               emails: [...new Set(emails)],
-              applyLink: links[0] || ''
+              authorUrl,
+              postActivityUrl,
+              applyUrl: cleanApplyUrl
             });
           }
         });
@@ -300,7 +330,9 @@ async function scanFeedPosts(page) {
           time: p.time,
           snippet: p.text.slice(0, 300) + (p.text.length > 300 ? '...' : ''),
           emails: p.emails,
-          applyLink: p.applyLink,
+          authorUrl: p.authorUrl,
+          postActivityUrl: p.postActivityUrl,
+          applyUrl: p.applyUrl,
           roleKey: match.roleKey,
           matchedResume: match.matchedResume
         });

@@ -292,6 +292,14 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
     .btn-primary:hover {
       background: var(--primary-hover);
     }
+    .btn-linkedin {
+      background: #0a66c2;
+      color: #ffffff;
+      border: none;
+    }
+    .btn-linkedin:hover {
+      background: #004182;
+    }
     .btn-secondary {
       background: rgba(255, 255, 255, 0.05);
       color: var(--text);
@@ -383,7 +391,7 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
           </div>
           <div class="card-actions">
             <a href="${j.url}" target="_blank" class="btn btn-primary">Apply Now &rarr;</a>
-            <button onclick="copyText('${j.url}')" class="btn btn-secondary">Copy Link</button>
+            <button onclick="copyToClipboard('${j.url}', this, 'Link Copied!')" class="btn btn-secondary">Copy Link</button>
           </div>
         </div>
       `).join('')}
@@ -391,7 +399,13 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
 
     <!-- View 2: Direct Recruiter & Founder Posts -->
     <div class="posts-grid" id="view-posts" style="display: none;">
-      ${feedPosts.map(p => `
+      ${feedPosts.map(p => {
+        const applyTarget = p.applyUrl || p.applyLink || '';
+        const linkedinTarget = p.authorUrl || p.postActivityUrl || (p.link ? p.link : '');
+        const primaryLink = applyTarget || linkedinTarget || `https://www.linkedin.com/search/results/content/?keywords=${encodeURIComponent(p.author || 'recruiter')}`;
+        const copyTarget = linkedinTarget || applyTarget || (p.emails && p.emails.length > 0 ? p.emails[0] : '');
+
+        return `
         <div class="card post-card" data-role="${p.roleKey || 'all'}" data-title="${(p.author || '').toLowerCase()}" data-company="${(p.headline || '').toLowerCase()}" data-location="india">
           <div>
             <h3 class="card-title">${p.author}</h3>
@@ -404,14 +418,18 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; ${p.matchedResume || 'SD.pdf'}</span>
               ${p.emails && p.emails.length > 0 ? p.emails.map(e => `<span class="tag tag-email">&#9993; ${e}</span>`).join('') : ''}
+              ${applyTarget ? `<span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>` : ''}
             </div>
           </div>
-          <div class="card-actions">
-            ${p.applyLink ? `<a href="${p.applyLink}" target="_blank" class="btn btn-primary">Apply / View Post &rarr;</a>` : (p.link ? `<a href="${p.link}" target="_blank" class="btn btn-primary">View Post &rarr;</a>` : '')}
-            ${p.emails && p.emails.length > 0 ? `<button onclick="copyText('${p.emails[0]}')" class="btn btn-secondary">Copy Email</button>` : `<button onclick="copyText('${p.link || ''}')" class="btn btn-secondary">Copy Post Link</button>`}
+          <div class="card-actions" style="flex-wrap: wrap;">
+            ${applyTarget ? `<a href="${applyTarget}" target="_blank" class="btn btn-primary" title="Open external job application link">Apply via Form / Site &rarr;</a>` : ''}
+            ${linkedinTarget ? `<a href="${linkedinTarget}" target="_blank" class="btn btn-linkedin" title="Open recruiter profile on LinkedIn">View on LinkedIn &rarr;</a>` : (!applyTarget ? `<a href="${primaryLink}" target="_blank" class="btn btn-linkedin">View on LinkedIn &rarr;</a>` : '')}
+            ${p.emails && p.emails.length > 0 ? `<button onclick="copyToClipboard('${p.emails[0]}', this, 'Email Copied!')" class="btn btn-secondary" title="Copy recruiter email address">&#128203; Copy Email</button>` : ''}
+            <button onclick="copyToClipboard('${copyTarget}', this, 'Link Copied!')" class="btn btn-secondary" title="Copy profile or post URL to clipboard">&#128279; Copy Link</button>
           </div>
         </div>
-      `).join('')}
+        `;
+      }).join('')}
     </div>
   </div>
 
@@ -465,9 +483,49 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
       });
     }
 
-    function copyText(text) {
-      navigator.clipboard.writeText(text);
-      alert('Copied to clipboard: ' + text);
+    function copyToClipboard(text, btn, successLabel = 'Copied!') {
+      if (!text || text.trim() === '') {
+        alert('No link or email available to copy for this item.');
+        return;
+      }
+      const originalHtml = btn.innerHTML;
+      const setSuccess = () => {
+        btn.innerHTML = '&#10004; ' + successLabel;
+        btn.style.background = '#10b981';
+        btn.style.color = '#ffffff';
+        btn.style.borderColor = '#10b981';
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(setSuccess).catch(() => fallbackCopy(text, setSuccess));
+      } else {
+        fallbackCopy(text, setSuccess);
+      }
+
+      function fallbackCopy(val, callback) {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          callback();
+        } catch (err) {
+          prompt('Copy manually with Ctrl+C / Cmd+C:', val);
+        }
+        document.body.removeChild(ta);
+      }
     }
   </script>
 </body>
