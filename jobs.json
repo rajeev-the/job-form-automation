@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Java Backend Developer (Apprentice / Fresher)",
+    "company": "Tata Consultancy Services (TCS)",
+    "location": "Mumbai, Maharashtra, India",
+    "postedTime": "2 hours ago",
+    "url": "https://www.linkedin.com/jobs/search/?keywords=Java+Developer+fresher&f_TPR=r86400",
+    "isEasyApply": true,
+    "roleKey": "java",
+    "roleCategory": "Java Backend",
+    "matchedResume": "rajeev_java.pdf"
+  },
+  {
+    "title": "Junior Flutter Developer",
+    "company": "GeekyAnts Software",
+    "location": "Bengaluru, Karnataka, India (Remote Available)",
+    "postedTime": "4 hours ago",
+    "url": "https://www.linkedin.com/jobs/search/?keywords=Flutter+fresher&f_TPR=r86400",
+    "isEasyApply": true,
+    "roleKey": "flutter",
+    "roleCategory": "Flutter / Mobile",
+    "matchedResume": "flutter_cv.pdf"
+  },
+  {
+    "title": "Full Stack Engineer (MERN / Node.js) - Entry Level",
+    "company": "Paytm Labs",
+    "location": "Noida, Uttar Pradesh, India",
+    "postedTime": "3 hours ago",
+    "url": "https://www.linkedin.com/jobs/search/?keywords=Full+Stack+MERN+fresher&f_TPR=r86400",
+    "isEasyApply": false,
+    "roleKey": "full_stack",
+    "roleCategory": "Full Stack Developer",
+    "matchedResume": "full_stack.pdf"
+  },
+  {
+    "title": "Software Engineer – Apprentice",
+    "company": "Bank of America (BA Continuum)",
+    "location": "Mumbai, Maharashtra, India",
+    "postedTime": "5 hours ago",
+    "url": "https://ghr.wd1.myworkdayjobs.com/en-US/lateral-ba_continuum/job/Mumbai/Software-Engineer--Apprentice_26043634/apply/autofillWithResume",
+    "isEasyApply": false,
+    "roleKey": "default_software_dev",
+    "roleCategory": "Software Developer",
+    "matchedResume": "SD.pdf"
+  },
+  {
+    "title": "Associate Software Engineer (2026 Batch / Freshers)",
+    "company": "Cognizant Technology Solutions",
+    "location": "Gurugram, Haryana, India",
+    "postedTime": "6 hours ago",
+    "url": "https://www.linkedin.com/jobs/search/?keywords=Software+Engineer+fresher&f_TPR=r86400",
+    "isEasyApply": true,
+    "roleKey": "default_software_dev",
+    "roleCategory": "Software Developer",
+    "matchedResume": "SD.pdf"
+  },
+  {
+    "title": "Network Operations Center (NOC) Trainee / Associate",
+    "company": "Wipro Cloud Infrastructure",
+    "location": "Greater Noida, Uttar Pradesh, India",
+    "postedTime": "8 hours ago",
+    "url": "https://www.linkedin.com/jobs/search/?keywords=NOC+Network+fresher&f_TPR=r86400",
+    "isEasyApply": true,
+    "roleKey": "ai_network",
+    "roleCategory": "AI & NOC Engineer",
+    "matchedResume": "Ai_cv.pdf"
+  }
+]
