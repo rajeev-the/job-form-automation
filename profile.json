@@ -24,8 +24,9 @@
   },
   "preferences": {
     "source": "iimjobs.com",
-    "preferred_locations": ["Gurugram", "Mumbai", "Chennai"],
-    "current_work_location": "Not Applicable",
+    "preferred_locations": ["Delhi", "Gurugram", "Noida", "Remote", "Delhi NCR"],
+    "primary_search_locations": ["Delhi", "Gurugram", "Noida", "Remote"],
+    "current_work_location": "Greater Noida",
     "notice_period": "Immediate / No notice period",
     "notice_period_days": "0",
     "willing_to_relocate": "Yes"

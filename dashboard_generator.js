@@ -260,6 +260,11 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
+    .tag-location {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
     .tag-email {
       background: rgba(245, 158, 11, 0.15);
       color: #fcd34d;
@@ -362,12 +367,21 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
         <input type="text" class="search-input" id="search" placeholder="Search by title, company, skills, or city..." oninput="filterContent()">
       </div>
       <div class="filter-pills" id="role-pills">
+        <span style="font-size: 13px; color: var(--text-muted); align-self: center; margin-right: 6px;">Role:</span>
         <button class="pill active" onclick="setRoleFilter('all', this)">All</button>
         <button class="pill" onclick="setRoleFilter('java', this)">Java (${categoryCounts.java})</button>
         <button class="pill" onclick="setRoleFilter('flutter', this)">Flutter (${categoryCounts.flutter})</button>
         <button class="pill" onclick="setRoleFilter('full_stack', this)">Full Stack (${categoryCounts.full_stack})</button>
         <button class="pill" onclick="setRoleFilter('software_dev', this)">Software Dev (${categoryCounts.software_dev})</button>
         <button class="pill" onclick="setRoleFilter('ai_network', this)">AI & NOC (${categoryCounts.ai_network})</button>
+      </div>
+      <div class="filter-pills" id="loc-pills" style="margin-top: 10px;">
+        <span style="font-size: 13px; color: var(--text-muted); align-self: center; margin-right: 6px;">Target City:</span>
+        <button class="pill active" onclick="setLocationFilter('all', this)">All Locations</button>
+        <button class="pill" onclick="setLocationFilter('delhi', this)">📍 Delhi</button>
+        <button class="pill" onclick="setLocationFilter('gurugram', this)">📍 Gurugram</button>
+        <button class="pill" onclick="setLocationFilter('noida', this)">📍 Noida</button>
+        <button class="pill" onclick="setLocationFilter('remote', this)">🏠 Remote / WFH</button>
       </div>
     </div>
 
@@ -386,6 +400,7 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
               <span class="tag tag-24h">&#9201; ${j.postedTime || '< 24h ago'}</span>
               <span class="tag tag-cv">&#128196; ${j.matchedResume}</span>
               <span class="tag tag-role">${j.roleCategory}</span>
+              <span class="tag tag-location">&#128205; ${j.location || 'Delhi NCR / Remote'}</span>
               ${j.verificationBadge ? `<span class="tag" style="background:rgba(16,185,129,0.15);color:#34d399;">&#10004; ${j.verificationBadge}</span>` : ''}
             </div>
           </div>
@@ -406,17 +421,18 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
         const copyTarget = linkedinTarget || applyTarget || (p.emails && p.emails.length > 0 ? p.emails[0] : '');
 
         return `
-        <div class="card post-card" data-role="${p.roleKey || 'all'}" data-title="${(p.author || '').toLowerCase()}" data-company="${(p.headline || '').toLowerCase()}" data-location="india">
+        <div class="card post-card" data-role="${p.roleKey || 'all'}" data-title="${(p.author || '').toLowerCase()}" data-company="${(p.headline || '').toLowerCase()}" data-location="${((p.location || p.headline || p.snippet || 'remote')).toLowerCase()}">
           <div>
             <h3 class="card-title">${p.author}</h3>
             <div class="card-author">${p.headline || 'Recruiter / Founder'}</div>
-            <div class="card-meta">&#9201; ${p.time || '< 24h ago'}</div>
+            <div class="card-meta">&#9201; ${p.time || '< 24h ago'} &bull; &#128205; ${p.location || 'Delhi NCR / Remote'}</div>
 
             <div class="snippet">${p.snippet}</div>
 
             <div class="tag-row">
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; ${p.matchedResume || 'SD.pdf'}</span>
+              <span class="tag tag-location">&#128205; ${p.location || 'Delhi NCR / Remote'}</span>
               ${p.emails && p.emails.length > 0 ? p.emails.map(e => `<span class="tag tag-email">&#9993; ${e}</span>`).join('') : ''}
               ${applyTarget ? `<span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>` : ''}
             </div>
@@ -452,9 +468,18 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
       filterContent();
     }
 
+    let activeLoc = 'all';
+
     function setRoleFilter(role, btn) {
       activeRole = role;
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('#role-pills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      filterContent();
+    }
+
+    function setLocationFilter(loc, btn) {
+      activeLoc = loc;
+      document.querySelectorAll('#loc-pills .pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       filterContent();
     }
@@ -468,14 +493,21 @@ function generateHtmlDashboard(verifiedJobs = [], feedPosts = [], scanTimestamp 
         const role = card.getAttribute('data-role');
         const title = card.getAttribute('data-title');
         const company = card.getAttribute('data-company');
+        const loc = (card.getAttribute('data-location') || '').toLowerCase();
 
         const matchesRole = (activeRole === 'all') 
           || (activeRole === 'software_dev' && (role === 'default_software_dev' || role === 'software_dev'))
           || (role === activeRole);
 
-        const matchesText = !q || title.includes(q) || company.includes(q) || card.innerText.toLowerCase().includes(q);
+        const matchesLoc = (activeLoc === 'all')
+          || (activeLoc === 'delhi' && (loc.includes('delhi') || loc.includes('ncr')))
+          || (activeLoc === 'noida' && (loc.includes('noida') || loc.includes('greater noida')))
+          || (activeLoc === 'gurugram' && (loc.includes('gurugram') || loc.includes('gurgaon')))
+          || (activeLoc === 'remote' && (loc.includes('remote') || loc.includes('wfh') || loc.includes('hybrid') || loc.includes('work from home')));
 
-        if (matchesRole && matchesText) {
+        const matchesText = !q || title.includes(q) || company.includes(q) || loc.includes(q) || card.innerText.toLowerCase().includes(q);
+
+        if (matchesRole && matchesLoc && matchesText) {
           card.style.display = 'flex';
         } else {
           card.style.display = 'none';

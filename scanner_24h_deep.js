@@ -123,23 +123,38 @@ function detectRoleMatch(title, content = '') {
   return { roleKey: 'default_software_dev', roleCategory: 'Software Developer', matchedResume: 'SD.pdf' };
 }
 
+function extractLocationTag(combined) {
+  const norm = (combined || '').toLowerCase();
+  const tags = [];
+  if (/remote|wfh|work from home/i.test(norm)) tags.push('Remote');
+  if (/noida|greater noida/i.test(norm)) tags.push('Noida');
+  if (/gurugram|gurgaon/i.test(norm)) tags.push('Gurugram');
+  if (/delhi|ncr/i.test(norm) && !tags.includes('Noida') && !tags.includes('Gurugram')) tags.push('Delhi NCR');
+  if (/hybrid/i.test(norm)) tags.push('Hybrid');
+  return tags.length > 0 ? tags.join(' • ') : 'Delhi NCR / Remote';
+}
+
 const JOB_SEARCHES = [
-  { keyword: 'Software Engineer fresher', f_E: '1%2C2' },
-  { keyword: 'Java developer fresher', f_E: '1%2C2' },
-  { keyword: 'Flutter developer fresher', f_E: '' },
-  { keyword: 'Full Stack Developer fresher', f_E: '1%2C2' },
-  { keyword: 'Frontend React fresher', f_E: '1%2C2' },
-  { keyword: 'Node.js developer intern', f_E: '' },
-  { keyword: 'NOC Engineer fresher', f_E: '' }
+  { keyword: 'Software Engineer fresher', location: 'Delhi NCR', geoId: '90009652', f_WT: '' },
+  { keyword: 'Full Stack Developer fresher', location: 'Delhi NCR', geoId: '90009652', f_WT: '' },
+  { keyword: 'Flutter developer fresher', location: 'Delhi NCR', geoId: '90009652', f_WT: '' },
+  { keyword: 'Java developer fresher', location: 'Delhi NCR', geoId: '90009652', f_WT: '' },
+  { keyword: 'Frontend React fresher', location: 'Delhi NCR', geoId: '90009652', f_WT: '' },
+  { keyword: 'Software Engineer fresher Remote', location: 'Remote', geoId: '102713980', f_WT: '2' },
+  { keyword: 'Full Stack Developer fresher Remote', location: 'Remote', geoId: '102713980', f_WT: '2' },
+  { keyword: 'Flutter developer Remote', location: 'Remote', geoId: '102713980', f_WT: '2' },
+  { keyword: 'Node.js developer intern Remote', location: 'Remote', geoId: '102713980', f_WT: '2' }
 ];
 
 const POST_SEARCHES = [
-  'hiring fresher software developer',
-  'hiring fresher java',
-  'hiring fresher flutter',
-  'hiring fresher full stack',
-  'hiring intern web development',
-  'hiring 2026 batch software'
+  'hiring fresher software developer (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring fresher java (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring fresher flutter (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring fresher full stack (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring intern web development (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring 2026 batch software (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring software engineer intern (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring react nodejs fresher (Delhi OR Noida OR Gurugram OR Remote)'
 ];
 
 async function scanJobs(page) {

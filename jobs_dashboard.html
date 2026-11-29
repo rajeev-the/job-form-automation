@@ -246,6 +246,11 @@
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
+    .tag-location {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
     .tag-email {
       background: rgba(245, 158, 11, 0.15);
       color: #fcd34d;
@@ -348,6 +353,7 @@
         <input type="text" class="search-input" id="search" placeholder="Search by title, company, skills, or city..." oninput="filterContent()">
       </div>
       <div class="filter-pills" id="role-pills">
+        <span style="font-size: 13px; color: var(--text-muted); align-self: center; margin-right: 6px;">Role:</span>
         <button class="pill active" onclick="setRoleFilter('all', this)">All</button>
         <button class="pill" onclick="setRoleFilter('java', this)">Java (0)</button>
         <button class="pill" onclick="setRoleFilter('flutter', this)">Flutter (0)</button>
@@ -355,16 +361,24 @@
         <button class="pill" onclick="setRoleFilter('software_dev', this)">Software Dev (1)</button>
         <button class="pill" onclick="setRoleFilter('ai_network', this)">AI & NOC (2)</button>
       </div>
+      <div class="filter-pills" id="loc-pills" style="margin-top: 10px;">
+        <span style="font-size: 13px; color: var(--text-muted); align-self: center; margin-right: 6px;">Target City:</span>
+        <button class="pill active" onclick="setLocationFilter('all', this)">All Locations</button>
+        <button class="pill" onclick="setLocationFilter('delhi', this)">📍 Delhi</button>
+        <button class="pill" onclick="setLocationFilter('gurugram', this)">📍 Gurugram</button>
+        <button class="pill" onclick="setLocationFilter('noida', this)">📍 Noida</button>
+        <button class="pill" onclick="setLocationFilter('remote', this)">🏠 Remote / WFH</button>
+      </div>
     </div>
 
     <!-- View 1: Verified Job Listings -->
     <div class="job-grid" id="view-jobs">
       
-        <div class="card job-card" data-role="default_software_dev" data-title="software developer" data-company="jansoft global" data-location="ahmedabad, gujarat, india · 1 hour ago · over 100 people clicked apply">
+        <div class="card job-card" data-role="default_software_dev" data-title="software developer" data-company="jansoft global" data-location="remote">
           <div>
             <h3 class="card-title">Software Developer</h3>
             <div class="card-author">Jansoft Global</div>
-            <div class="card-meta">&#128205; Ahmedabad, Gujarat, India · 1 hour ago · Over 100 people clicked apply</div>
+            <div class="card-meta">&#128205; Remote</div>
 
             <div class="snippet">Jansoft Global
 
@@ -383,6 +397,7 @@ Save...</div>
               <span class="tag tag-24h">&#9201; Ahmedabad, Gujarat, India · 1 hour ago · Over 100 people clicked apply</span>
               <span class="tag tag-cv">&#128196; SD.pdf</span>
               <span class="tag tag-role">Software Developer</span>
+              <span class="tag tag-location">&#128205; Remote</span>
               <span class="tag" style="background:rgba(16,185,129,0.15);color:#34d399;">&#10004; Verified 24h</span>
             </div>
           </div>
@@ -392,11 +407,11 @@ Save...</div>
           </div>
         </div>
       
-        <div class="card job-card" data-role="ai_network" data-title="software developer" data-company="tracqd" data-location="nagpur, maharashtra, india · 9 hours ago · over 100 applicants">
+        <div class="card job-card" data-role="ai_network" data-title="software developer" data-company="tracqd" data-location="remote">
           <div>
             <h3 class="card-title">Software Developer</h3>
             <div class="card-author">Tracqd</div>
-            <div class="card-meta">&#128205; Nagpur, Maharashtra, India · 9 hours ago · Over 100 applicants</div>
+            <div class="card-meta">&#128205; Remote</div>
 
             <div class="snippet">Tracqd
 
@@ -415,6 +430,7 @@ Save...</div>
               <span class="tag tag-24h">&#9201; Nagpur, Maharashtra, India · 9 hours ago · Over 100 applicants</span>
               <span class="tag tag-cv">&#128196; Ai_cv.pdf</span>
               <span class="tag tag-role">AI & NOC Engineer</span>
+              <span class="tag tag-location">&#128205; Remote</span>
               <span class="tag" style="background:rgba(16,185,129,0.15);color:#34d399;">&#10004; Verified 24h</span>
             </div>
           </div>
@@ -424,11 +440,11 @@ Save...</div>
           </div>
         </div>
       
-        <div class="card job-card" data-role="full_stack" data-title="react native developer" data-company="astrokarma" data-location="gurugram, haryana, india · 13 hours ago · over 100 applicants">
+        <div class="card job-card" data-role="full_stack" data-title="react native developer" data-company="astrokarma" data-location="gurugram">
           <div>
             <h3 class="card-title">React Native Developer</h3>
             <div class="card-author">AstroKarma</div>
-            <div class="card-meta">&#128205; Gurugram, Haryana, India · 13 hours ago · Over 100 applicants</div>
+            <div class="card-meta">&#128205; Gurugram</div>
 
             <div class="snippet">AstroKarma
 
@@ -446,6 +462,7 @@ Save...</div>
               <span class="tag tag-24h">&#9201; Gurugram, Haryana, India · 13 hours ago · Over 100 applicants</span>
               <span class="tag tag-cv">&#128196; full_stack.pdf</span>
               <span class="tag tag-role">Full Stack Developer</span>
+              <span class="tag tag-location">&#128205; Gurugram</span>
               <span class="tag" style="background:rgba(16,185,129,0.15);color:#34d399;">&#10004; Verified 24h</span>
             </div>
           </div>
@@ -455,11 +472,11 @@ Save...</div>
           </div>
         </div>
       
-        <div class="card job-card" data-role="full_stack" data-title="frontend developer" data-company="xzerate ai" data-location="delhi, india · 6 hours ago · over 100 applicants">
+        <div class="card job-card" data-role="full_stack" data-title="frontend developer" data-company="xzerate ai" data-location="remote • delhi ncr">
           <div>
             <h3 class="card-title">Frontend Developer</h3>
             <div class="card-author">XZerate AI</div>
-            <div class="card-meta">&#128205; Delhi, India · 6 hours ago · Over 100 applicants</div>
+            <div class="card-meta">&#128205; Remote • Delhi NCR</div>
 
             <div class="snippet">XZerate AI
 
@@ -476,6 +493,7 @@ Full-time...</div>
               <span class="tag tag-24h">&#9201; Delhi, India · 6 hours ago · Over 100 applicants</span>
               <span class="tag tag-cv">&#128196; full_stack.pdf</span>
               <span class="tag tag-role">Full Stack Developer</span>
+              <span class="tag tag-location">&#128205; Remote • Delhi NCR</span>
               <span class="tag" style="background:rgba(16,185,129,0.15);color:#34d399;">&#10004; Verified 24h</span>
             </div>
           </div>
@@ -485,11 +503,11 @@ Full-time...</div>
           </div>
         </div>
       
-        <div class="card job-card" data-role="ai_network" data-title="software development intern" data-company="tracqd" data-location="mumbai, maharashtra, india · 13 hours ago · over 100 applicants">
+        <div class="card job-card" data-role="ai_network" data-title="software development intern" data-company="tracqd" data-location="remote">
           <div>
             <h3 class="card-title">Software Development Intern</h3>
             <div class="card-author">Tracqd</div>
-            <div class="card-meta">&#128205; Mumbai, Maharashtra, India · 13 hours ago · Over 100 applicants</div>
+            <div class="card-meta">&#128205; Remote</div>
 
             <div class="snippet">Tracqd
 
@@ -508,6 +526,7 @@ Save...</div>
               <span class="tag tag-24h">&#9201; Mumbai, Maharashtra, India · 13 hours ago · Over 100 applicants</span>
               <span class="tag tag-cv">&#128196; Ai_cv.pdf</span>
               <span class="tag tag-role">AI & NOC Engineer</span>
+              <span class="tag tag-location">&#128205; Remote</span>
               <span class="tag" style="background:rgba(16,185,129,0.15);color:#34d399;">&#10004; Fresher / 0-2 Yrs</span>
             </div>
           </div>
@@ -522,11 +541,11 @@ Save...</div>
     <!-- View 2: Direct Recruiter & Founder Posts -->
     <div class="posts-grid" id="view-posts" style="display: none;">
       
-        <div class="card post-card" data-role="software_dev" data-title="dipak prajapati" data-company="lead at aurelionglobal" data-location="india">
+        <div class="card post-card" data-role="software_dev" data-title="dipak prajapati" data-company="lead at aurelionglobal" data-location="remote • delhi ncr">
           <div>
             <h3 class="card-title">Dipak Prajapati</h3>
             <div class="card-author">Lead at AurelionGlobal</div>
-            <div class="card-meta">&#9201; 1h •</div>
+            <div class="card-meta">&#9201; 1h • &bull; &#128205; Remote • Delhi NCR</div>
 
             <div class="snippet">Dipak Prajapati
 
@@ -549,6 +568,7 @@ If you have the skills, the curiosity, and the willingness to learn —...</div>
             <div class="tag-row">
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; SD.pdf</span>
+              <span class="tag tag-location">&#128205; Remote • Delhi NCR</span>
               
               
             </div>
@@ -561,11 +581,11 @@ If you have the skills, the curiosity, and the willingness to learn —...</div>
           </div>
         </div>
         
-        <div class="card post-card" data-role="software_dev" data-title="the open bug" data-company="4m •" data-location="india">
+        <div class="card post-card" data-role="software_dev" data-title="the open bug" data-company="4m •" data-location="remote • delhi ncr">
           <div>
             <h3 class="card-title">The Open Bug</h3>
             <div class="card-author">4m •</div>
-            <div class="card-meta">&#9201; 4m •</div>
+            <div class="card-meta">&#9201; 4m • &bull; &#128205; Remote • Delhi NCR</div>
 
             <div class="snippet">The Open Bug
 
@@ -583,6 +603,7 @@ NTT DATA is hiring entry-level candidates for its software development team in H
             <div class="tag-row">
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; SD.pdf</span>
+              <span class="tag tag-location">&#128205; Remote • Delhi NCR</span>
               
               <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
@@ -595,11 +616,11 @@ NTT DATA is hiring entry-level candidates for its software development team in H
           </div>
         </div>
         
-        <div class="card post-card" data-role="flutter" data-title="jyoti prasad tripathy" data-company="managing director & ceo at infotattva business solutions opc private limited & technical head at utkal odr ex manager- ericcson global , tech manager- tech data advance solutions (us) project, ex project coordinator vi" data-location="india">
+        <div class="card post-card" data-role="flutter" data-title="jyoti prasad tripathy" data-company="managing director & ceo at infotattva business solutions opc private limited & technical head at utkal odr ex manager- ericcson global , tech manager- tech data advance solutions (us) project, ex project coordinator vi" data-location="remote • delhi ncr">
           <div>
             <h3 class="card-title">JYOTI PRASAD TRIPATHY</h3>
             <div class="card-author">Managing Director & CEO at Infotattva Business Solutions OPC Private Limited & Technical Head at Utkal ODR EX Manager- Ericcson Global , Tech Manager- Tech Data Advance Solutions (us) Project, Ex Project Coordinator VI</div>
-            <div class="card-meta">&#9201; 7h •</div>
+            <div class="card-meta">&#9201; 7h • &bull; &#128205; Remote • Delhi NCR</div>
 
             <div class="snippet">JYOTI PRASAD TRIPATHY
 
@@ -619,6 +640,7 @@ Flutter / React ...</div>
             <div class="tag-row">
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; flutter_cv.pdf</span>
+              <span class="tag tag-location">&#128205; Remote • Delhi NCR</span>
               <span class="tag tag-email">&#9993; hr@infotattvabusinesssolutions.com</span>
               <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
@@ -631,11 +653,11 @@ Flutter / React ...</div>
           </div>
         </div>
         
-        <div class="card post-card" data-role="flutter" data-title="md. rohan islam" data-company="• 3rd+" data-location="india">
+        <div class="card post-card" data-role="flutter" data-title="md. rohan islam" data-company="• 3rd+" data-location="remote • delhi ncr">
           <div>
             <h3 class="card-title">Md. Rohan Islam</h3>
             <div class="card-author">• 3rd+</div>
-            <div class="card-meta">&#9201; 10h •</div>
+            <div class="card-meta">&#9201; 10h • &bull; &#128205; Remote • Delhi NCR</div>
 
             <div class="snippet">Md. Rohan Islam
 
@@ -654,6 +676,7 @@ If anyone in my contact list knows Flutter, Sp...</div>
             <div class="tag-row">
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; flutter_cv.pdf</span>
+              <span class="tag tag-location">&#128205; Remote • Delhi NCR</span>
               <span class="tag tag-email">&#9993; career@atilimited.net</span>
               
             </div>
@@ -666,11 +689,11 @@ If anyone in my contact list knows Flutter, Sp...</div>
           </div>
         </div>
         
-        <div class="card post-card" data-role="full_stack" data-title="abhijeet shah" data-company="founder | jiifto – trendy jewellery & premium beauty hub | empowering style & confidence" data-location="india">
+        <div class="card post-card" data-role="full_stack" data-title="abhijeet shah" data-company="founder | jiifto – trendy jewellery & premium beauty hub | empowering style & confidence" data-location="remote • delhi ncr">
           <div>
             <h3 class="card-title">Abhijeet Shah</h3>
             <div class="card-author">Founder | Jiifto – Trendy Jewellery & Premium Beauty Hub | Empowering Style & Confidence</div>
-            <div class="card-meta">&#9201; 1h •</div>
+            <div class="card-meta">&#9201; 1h • &bull; &#128205; Remote • Delhi NCR</div>
 
             <div class="snippet">Abhijeet Shah
 
@@ -692,6 +715,7 @@ Are you passionate about coding, AI, and building innovative digital products? J
             <div class="tag-row">
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; full_stack.pdf</span>
+              <span class="tag tag-location">&#128205; Remote • Delhi NCR</span>
               <span class="tag tag-email">&#9993; jiifto25@gmail.com</span>
               <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
@@ -704,11 +728,11 @@ Are you passionate about coding, AI, and building innovative digital products? J
           </div>
         </div>
         
-        <div class="card post-card" data-role="software_dev" data-title="boost pack" data-company="1h •" data-location="india">
+        <div class="card post-card" data-role="software_dev" data-title="boost pack" data-company="1h •" data-location="remote • delhi ncr">
           <div>
             <h3 class="card-title">Boost Pack</h3>
             <div class="card-author">1h •</div>
-            <div class="card-meta">&#9201; 1h •</div>
+            <div class="card-meta">&#9201; 1h • &bull; &#128205; Remote • Delhi NCR</div>
 
             <div class="snippet">Boost Pack
 
@@ -727,6 +751,7 @@ Assist in developing and ...</div>
             <div class="tag-row">
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; SD.pdf</span>
+              <span class="tag tag-location">&#128205; Remote • Delhi NCR</span>
               
               <span class="tag" style="background:rgba(56,189,248,0.15);color:#38bdf8;">&#128279; External Apply Form</span>
             </div>
@@ -739,11 +764,11 @@ Assist in developing and ...</div>
           </div>
         </div>
         
-        <div class="card post-card" data-role="flutter" data-title="soumya sundar mohapatra" data-company="• 2nd" data-location="india">
+        <div class="card post-card" data-role="flutter" data-title="soumya sundar mohapatra" data-company="• 2nd" data-location="remote • delhi ncr">
           <div>
             <h3 class="card-title">Soumya sundar Mohapatra</h3>
             <div class="card-author">• 2nd</div>
-            <div class="card-meta">&#9201; 1h •</div>
+            <div class="card-meta">&#9201; 1h • &bull; &#128205; Remote • Delhi NCR</div>
 
             <div class="snippet">Soumya sundar Mohapatra
 
@@ -763,6 +788,7 @@ Ushabati Services is looking for a motivated and passionate Junior Full-Stack De
             <div class="tag-row">
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; flutter_cv.pdf</span>
+              <span class="tag tag-location">&#128205; Remote • Delhi NCR</span>
               <span class="tag tag-email">&#9993; soumyasundarmohapatra@gmail.com</span>
               
             </div>
@@ -775,11 +801,11 @@ Ushabati Services is looking for a motivated and passionate Junior Full-Stack De
           </div>
         </div>
         
-        <div class="card post-card" data-role="flutter" data-title="ayushman pattanayak" data-company="founder & ceo @convico.ai" data-location="india">
+        <div class="card post-card" data-role="flutter" data-title="ayushman pattanayak" data-company="founder & ceo @convico.ai" data-location="remote • delhi ncr">
           <div>
             <h3 class="card-title">Ayushman Pattanayak</h3>
             <div class="card-author">Founder & CEO @Convico.AI</div>
-            <div class="card-meta">&#9201; 4h •</div>
+            <div class="card-meta">&#9201; 4h • &bull; &#128205; Remote • Delhi NCR</div>
 
             <div class="snippet">Ayushman Pattanayak
 
@@ -803,6 +829,7 @@ React Native and TypeS...</div>
             <div class="tag-row">
               <span class="tag tag-24h">&#9201; Fresh Feed Post</span>
               <span class="tag tag-cv">&#128196; flutter_cv.pdf</span>
+              <span class="tag tag-location">&#128205; Remote • Delhi NCR</span>
               <span class="tag tag-email">&#9993; hr@convico.in</span>
               
             </div>
@@ -837,9 +864,18 @@ React Native and TypeS...</div>
       filterContent();
     }
 
+    let activeLoc = 'all';
+
     function setRoleFilter(role, btn) {
       activeRole = role;
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('#role-pills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      filterContent();
+    }
+
+    function setLocationFilter(loc, btn) {
+      activeLoc = loc;
+      document.querySelectorAll('#loc-pills .pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       filterContent();
     }
@@ -853,14 +889,21 @@ React Native and TypeS...</div>
         const role = card.getAttribute('data-role');
         const title = card.getAttribute('data-title');
         const company = card.getAttribute('data-company');
+        const loc = (card.getAttribute('data-location') || '').toLowerCase();
 
         const matchesRole = (activeRole === 'all') 
           || (activeRole === 'software_dev' && (role === 'default_software_dev' || role === 'software_dev'))
           || (role === activeRole);
 
-        const matchesText = !q || title.includes(q) || company.includes(q) || card.innerText.toLowerCase().includes(q);
+        const matchesLoc = (activeLoc === 'all')
+          || (activeLoc === 'delhi' && (loc.includes('delhi') || loc.includes('ncr')))
+          || (activeLoc === 'noida' && (loc.includes('noida') || loc.includes('greater noida')))
+          || (activeLoc === 'gurugram' && (loc.includes('gurugram') || loc.includes('gurgaon')))
+          || (activeLoc === 'remote' && (loc.includes('remote') || loc.includes('wfh') || loc.includes('hybrid') || loc.includes('work from home')));
 
-        if (matchesRole && matchesText) {
+        const matchesText = !q || title.includes(q) || company.includes(q) || loc.includes(q) || card.innerText.toLowerCase().includes(q);
+
+        if (matchesRole && matchesLoc && matchesText) {
           card.style.display = 'flex';
         } else {
           card.style.display = 'none';

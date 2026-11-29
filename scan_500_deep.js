@@ -119,25 +119,39 @@ function detectRoleMatch(title, content = '') {
   return { roleKey: 'default_software_dev', roleCategory: 'Software Developer', matchedResume: 'SD.pdf' };
 }
 
+function extractLocationTag(combined) {
+  const norm = (combined || '').toLowerCase();
+  const tags = [];
+  if (/remote|wfh|work from home/i.test(norm)) tags.push('Remote');
+  if (/noida|greater noida/i.test(norm)) tags.push('Noida');
+  if (/gurugram|gurgaon/i.test(norm)) tags.push('Gurugram');
+  if (/delhi|ncr/i.test(norm) && !tags.includes('Noida') && !tags.includes('Gurugram')) tags.push('Delhi NCR');
+  if (/hybrid/i.test(norm)) tags.push('Hybrid');
+  return tags.length > 0 ? tags.join(' • ') : 'Delhi NCR / Remote';
+}
+
+// Location Context: Delhi, Gurugram, Noida, and Remote
 const FEED_QUERIES = [
-  'hiring fresher software developer',
-  'hiring fresher java',
-  'hiring fresher flutter',
-  'hiring fresher full stack',
-  'hiring intern web development',
-  'hiring 2026 batch software',
-  'hiring software engineer intern 24h',
-  'hiring react nodejs fresher'
+  'hiring fresher software developer (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring fresher java (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring fresher flutter (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring fresher full stack (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring intern web development (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring 2026 batch software (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring software engineer intern (Delhi OR Noida OR Gurugram OR Remote)',
+  'hiring react nodejs fresher (Delhi OR Noida OR Gurugram OR Remote)'
 ];
 
-const JOB_QUERIES = [
-  'Software Engineer fresher',
-  'Java developer fresher',
-  'Flutter developer fresher',
-  'Full Stack Developer fresher',
-  'Frontend React fresher',
-  'Node.js developer intern',
-  'NOC Engineer fresher'
+const JOB_SEARCHES = [
+  { keyword: 'Software Engineer fresher', location: 'Delhi NCR', geoId: '90009652', f_WT: '' },
+  { keyword: 'Full Stack Developer fresher', location: 'Delhi NCR', geoId: '90009652', f_WT: '' },
+  { keyword: 'Flutter developer fresher', location: 'Delhi NCR', geoId: '90009652', f_WT: '' },
+  { keyword: 'Java developer fresher', location: 'Delhi NCR', geoId: '90009652', f_WT: '' },
+  { keyword: 'Frontend React fresher', location: 'Delhi NCR', geoId: '90009652', f_WT: '' },
+  { keyword: 'Software Engineer fresher Remote', location: 'Remote', geoId: '102713980', f_WT: '2' },
+  { keyword: 'Full Stack Developer fresher Remote', location: 'Remote', geoId: '102713980', f_WT: '2' },
+  { keyword: 'Flutter developer Remote', location: 'Remote', geoId: '102713980', f_WT: '2' },
+  { keyword: 'Node.js developer intern Remote', location: 'Remote', geoId: '102713980', f_WT: '2' }
 ];
 
 async function run500DeepScan() {
@@ -244,6 +258,7 @@ async function run500DeepScan() {
           author: p.author,
           headline: p.headline,
           time: p.time,
+          location: extractLocationTag(p.headline + ' ' + p.text),
           snippet: p.text.slice(0, 300) + (p.text.length > 300 ? '...' : ''),
           emails: p.emails,
           authorUrl: p.authorUrl || `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(p.author)}`,
@@ -260,14 +275,15 @@ async function run500DeepScan() {
     }
   }
 
-  // 2. Scan Verified 24h Jobs (Targeting remaining items up to 500)
-  console.log('\n--- PHASE 2: Verified 24h Jobs Deep Scan ---');
-  for (const jq of JOB_QUERIES) {
+  // 2. Scan Verified 24h Jobs in Target Locations: Delhi, Gurugram, Noida, and Remote
+  console.log('\n--- PHASE 2: Verified 24h Jobs Deep Scan (Delhi, Gurugram, Noida & Remote) ---');
+  for (const js of JOB_SEARCHES) {
     if (totalRawInspected >= targetRaw) break;
 
-    const encoded = encodeURIComponent(jq);
-    const url = `https://www.linkedin.com/jobs/search/?keywords=${encoded}&f_TPR=r86400&geoId=102713980`;
-    console.log(`\n🔎 Searching Jobs: "${jq}" (Past 24h)...`);
+    const encoded = encodeURIComponent(js.keyword);
+    const wtParam = js.f_WT ? `&f_WT=${js.f_WT}` : '';
+    const url = `https://www.linkedin.com/jobs/search/?keywords=${encoded}&f_TPR=r86400&geoId=${js.geoId}${wtParam}`;
+    console.log(`\n🔎 Searching Jobs: "${js.keyword}" in [${js.location}] (Past 24h)...`);
 
     try {
       await page.goto(url, { waitUntil: 'load', timeout: 35000 });
@@ -308,7 +324,7 @@ async function run500DeepScan() {
         return list;
       });
 
-      console.log(`   Found ${foundRaw.length} raw job listings for "${jq}"`);
+      console.log(`   Found ${foundRaw.length} raw job listings for "${js.keyword}" in ${js.location}`);
       totalRawInspected += foundRaw.length;
 
       for (const item of foundRaw) {
@@ -321,13 +337,13 @@ async function run500DeepScan() {
         if (evalResult.isQualified) {
           const lines = item.cardText.split('\n').map(s => s.trim()).filter(Boolean);
           let company = lines.find(l => l !== item.title && !l.includes('ago') && l.length < 50) || 'Hiring Company';
-          let location = lines.find(l => (l.includes('India') || l.includes('Noida') || l.includes('Remote') || l.includes('Bangalore')) && l !== company) || 'India';
+          let locTag = extractLocationTag(item.cardText + ' ' + js.location);
           let time = lines.find(l => l.includes('ago') || l.includes('hour') || l.includes('minute')) || '< 24h ago';
 
           verifiedJobs.push({
             title: item.title,
             company,
-            location,
+            location: locTag,
             postedTime: time,
             url: item.url,
             roleKey: match.roleKey,
@@ -341,7 +357,7 @@ async function run500DeepScan() {
 
       console.log(`   [Progress] Raw Inspected: ${totalRawInspected} / ${targetRaw} | Qualified Jobs: ${verifiedJobs.length}`);
     } catch (e) {
-      console.log(`   Warning scanning jobs for "${jq}":`, e.message);
+      console.log(`   Warning scanning jobs for "${js.keyword}":`, e.message);
     }
   }
 

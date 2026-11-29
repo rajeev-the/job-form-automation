@@ -5,7 +5,7 @@
     {
       "title": "Software Developer",
       "company": "Jansoft Global",
-      "location": "Ahmedabad, Gujarat, India · 1 hour ago · Over 100 people clicked apply",
+      "location": "Remote",
       "postedTime": "Ahmedabad, Gujarat, India · 1 hour ago · Over 100 people clicked apply",
       "url": "https://www.linkedin.com/jobs/view/4494283802/",
       "roleKey": "default_software_dev",
@@ -17,7 +17,7 @@
     {
       "title": "Software Developer",
       "company": "Tracqd",
-      "location": "Nagpur, Maharashtra, India · 9 hours ago · Over 100 applicants",
+      "location": "Remote",
       "postedTime": "Nagpur, Maharashtra, India · 9 hours ago · Over 100 applicants",
       "url": "https://www.linkedin.com/jobs/view/4494281365/",
       "roleKey": "ai_network",
@@ -29,7 +29,7 @@
     {
       "title": "React Native Developer",
       "company": "AstroKarma",
-      "location": "Gurugram, Haryana, India · 13 hours ago · Over 100 applicants",
+      "location": "Gurugram",
       "postedTime": "Gurugram, Haryana, India · 13 hours ago · Over 100 applicants",
       "url": "https://www.linkedin.com/jobs/view/4495607310/",
       "roleKey": "full_stack",
@@ -41,7 +41,7 @@
     {
       "title": "Frontend Developer",
       "company": "XZerate AI",
-      "location": "Delhi, India · 6 hours ago · Over 100 applicants",
+      "location": "Remote • Delhi NCR",
       "postedTime": "Delhi, India · 6 hours ago · Over 100 applicants",
       "url": "https://www.linkedin.com/jobs/view/4494274838/",
       "roleKey": "full_stack",
@@ -53,7 +53,7 @@
     {
       "title": "Software Development Intern",
       "company": "Tracqd",
-      "location": "Mumbai, Maharashtra, India · 13 hours ago · Over 100 applicants",
+      "location": "Remote",
       "postedTime": "Mumbai, Maharashtra, India · 13 hours ago · Over 100 applicants",
       "url": "https://www.linkedin.com/jobs/view/4494258577/",
       "roleKey": "ai_network",
@@ -74,7 +74,8 @@
       "postActivityUrl": "https://www.linkedin.com/in/dipak-prajapati-643032372/recent-activity/all/",
       "applyUrl": "",
       "roleKey": "software_dev",
-      "matchedResume": "SD.pdf"
+      "matchedResume": "SD.pdf",
+      "location": "Remote • Delhi NCR"
     },
     {
       "author": "The Open Bug",
@@ -86,7 +87,8 @@
       "postActivityUrl": "https://www.linkedin.com/company/theopenbug//posts/",
       "applyUrl": "https://lnkd.in/g6WKvB8G",
       "roleKey": "software_dev",
-      "matchedResume": "SD.pdf"
+      "matchedResume": "SD.pdf",
+      "location": "Remote • Delhi NCR"
     },
     {
       "author": "JYOTI PRASAD TRIPATHY",
@@ -100,7 +102,8 @@
       "postActivityUrl": "https://www.linkedin.com/in/jyoti-prasad-tripathy-1a965a172/recent-activity/all/",
       "applyUrl": "https://lnkd.in/dRK5gKRB",
       "roleKey": "flutter",
-      "matchedResume": "flutter_cv.pdf"
+      "matchedResume": "flutter_cv.pdf",
+      "location": "Remote • Delhi NCR"
     },
     {
       "author": "Md. Rohan Islam",
@@ -114,7 +117,8 @@
       "postActivityUrl": "https://www.linkedin.com/in/rohan-rushoo/recent-activity/all/",
       "applyUrl": "",
       "roleKey": "flutter",
-      "matchedResume": "flutter_cv.pdf"
+      "matchedResume": "flutter_cv.pdf",
+      "location": "Remote • Delhi NCR"
     },
     {
       "author": "Abhijeet Shah",
@@ -128,7 +132,8 @@
       "postActivityUrl": "https://www.linkedin.com/in/abhijeet-shah-8b713322a/recent-activity/all/",
       "applyUrl": "https://jiifto.in/",
       "roleKey": "full_stack",
-      "matchedResume": "full_stack.pdf"
+      "matchedResume": "full_stack.pdf",
+      "location": "Remote • Delhi NCR"
     },
     {
       "author": "Boost Pack",
@@ -140,7 +145,8 @@
       "postActivityUrl": "https://www.linkedin.com/company/boostpack01//posts/",
       "applyUrl": "https://lnkd.in/g72WJZ6x",
       "roleKey": "software_dev",
-      "matchedResume": "SD.pdf"
+      "matchedResume": "SD.pdf",
+      "location": "Remote • Delhi NCR"
     },
     {
       "author": "Soumya sundar Mohapatra",
@@ -154,7 +160,8 @@
       "postActivityUrl": "https://www.linkedin.com/in/soumya-sundar-mohapatra-a59053265/recent-activity/all/",
       "applyUrl": "",
       "roleKey": "flutter",
-      "matchedResume": "flutter_cv.pdf"
+      "matchedResume": "flutter_cv.pdf",
+      "location": "Remote • Delhi NCR"
     },
     {
       "author": "Ayushman Pattanayak",
@@ -168,7 +175,8 @@
       "postActivityUrl": "https://www.linkedin.com/in/ayushmanpatanayak/recent-activity/all/",
       "applyUrl": "",
       "roleKey": "flutter",
-      "matchedResume": "flutter_cv.pdf"
+      "matchedResume": "flutter_cv.pdf",
+      "location": "Remote • Delhi NCR"
     }
   ]
 }
