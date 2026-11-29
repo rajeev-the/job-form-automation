@@ -8,11 +8,13 @@ An intelligent browser automation tool that connects to your Chrome browser, ana
 
 - **Direct Chrome Integration**: Connects directly to your active browser tab via Chrome DevTools Protocol (CDP port 9222) or launches Chrome automatically.
 - **Visual & Screen Capture**: Takes a screenshot before and after filling (`./screenshots/screen-before.png` and `./screenshots/screen-after.png`) so you can inspect what the automation saw and did.
-- **Intelligent Field Recognition**: Semantically identifies fields regardless of ATS (Greenhouse, Lever, Ashby, Workday, etc.) using label matching, placeholder matching, aria attributes, and DOM context.
+- **Dynamic Role & Resume Matching**: Analyzes the job title/role on screen and automatically picks the matching CV from `./resumes/` (Java, Flutter, Full Stack, AI, or Software Developer).
+- **Auto Cookie Consent**: Detects and automatically dismisses cookie banners so they never block form submission.
+- **Intelligent Field Recognition**: Semantically identifies fields regardless of ATS (Workday, Greenhouse, Lever, Ashby, etc.) using label matching, placeholder matching, aria attributes, and DOM context.
 - **Framework-Compatible**: Fires native prototype setters and synthetic DOM events (`input`, `change`, `blur`) ensuring React, Vue, and Angular applications update their internal form state.
-- **File Upload Handling**: Automatically uploads your resume PDF (`./resume.pdf`).
-- **Dropdown & Radio Selection**: Maps Yes/No, work authorization, sponsorship, and demographic selectors accurately.
-- **Custom Question Answering**: Matches open-ended questions (e.g., *"Why do you want to work here?"*) against answers in `profile.json`.
+- **File Upload Handling**: Automatically uploads the role-specific resume PDF.
+- **Dropdown & Radio Selection**: Maps Yes/No, work authorization, sponsorship, notice period, and demographic selectors accurately.
+- **Interactive Fallback**: If an unrecognized required question appears, prompts you and remembers your answer in `profile.json` for future applications.
 
 ---
 
@@ -20,13 +22,19 @@ An intelligent browser automation tool that connects to your Chrome browser, ana
 
 ```
 automation/
-├── profile.json        # Your personal details, links, experience, answers
-├── fill.js             # Browser controller & autofill runner
-├── matcher.js          # Heuristic field recognition engine
-├── launch-chrome.sh    # Helper script to launch Chrome with debug port
-├── resume.pdf          # Your resume file to upload
-├── test-form.html      # Test job application form
-└── screenshots/        # Saved before & after screen captures
+├── profile.json            # Your personal details, links, experience, answers
+├── resumes/                # 5 role-specific PDF resumes
+│   ├── rajeev_java.pdf     # Java / Spring Boot / Backend
+│   ├── flutter_cv.pdf      # Flutter / Mobile Developer
+│   ├── full_stack.pdf      # Full Stack / MERN
+│   ├── Ai_cv.pdf           # AI / NOC / Infrastructure
+│   └── SD.pdf              # Software Developer / Core
+├── fill.js                 # Browser controller & autofill runner
+├── matcher.js              # Heuristic field & role recognition engine
+├── interactionHelper.js    # Cookie auto-dismissal & interactive prompting
+├── launch-chrome.sh        # Helper script to launch Chrome with debug port
+├── test-form.html          # Test job application form
+└── screenshots/            # Saved before & after screen captures
 ```
 
 ---
