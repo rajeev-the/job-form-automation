@@ -73,20 +73,8 @@
       "authorUrl": "https://www.linkedin.com/in/dipak-prajapati-643032372/",
       "postActivityUrl": "https://www.linkedin.com/in/dipak-prajapati-643032372/recent-activity/all/",
       "applyUrl": "",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf"
-    },
-    {
-      "author": "Sachin Kadam",
-      "headline": "Looking for a better job opportunity in IT? Explore multiple openings with Leading Companies, MNCs & IT Firms!",
-      "time": "11m •",
-      "snippet": "Sachin Kadam\n\n • 3rd+\n\nProfessional Paid Services & Placement Assistance: • Oracle DBA • Data Science • Python & Java Development • .NET Framework • AWS Cloud\n\n11m • \n\nFollow\n\nIT JOB OPPORTUNITIES – HIRING NOW! 🚀\n\n🔥 Your IT Career Starts Here! 🔥\nLooking for a better job opportunity in IT? Explore...",
-      "emails": [],
-      "authorUrl": "https://www.linkedin.com/in/sachin-kadam-499756181/",
-      "postActivityUrl": "https://www.linkedin.com/in/sachin-kadam-499756181/recent-activity/all/",
-      "applyUrl": "",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf"
+      "roleKey": "software_dev",
+      "matchedResume": "SD.pdf"
     },
     {
       "author": "The Open Bug",
@@ -97,34 +85,8 @@
       "authorUrl": "https://www.linkedin.com/company/theopenbug/",
       "postActivityUrl": "https://www.linkedin.com/company/theopenbug//posts/",
       "applyUrl": "https://lnkd.in/g6WKvB8G",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf"
-    },
-    {
-      "author": "Dynamite Webtech",
-      "headline": "✅ HR Internship",
-      "time": "1h •",
-      "snippet": "Dynamite Webtech\n\n1h • \n\nFollow\n\nRemote Internships 2026 | Online Internship for Students | Freshers Hiring India\r\nGet hands-on experience with a Virtual Internship. Applications are officially open.\r\n\r\n✅ Data Analytics Internship\r\n✅ Python Development Internship\r\n✅ Web Development Internship\r\n✅ HR ...",
-      "emails": [],
-      "authorUrl": "https://www.linkedin.com/company/dynamitewebtech/",
-      "postActivityUrl": "https://www.linkedin.com/company/dynamitewebtech//posts/",
-      "applyUrl": "https://lnkd.in/es9C4VMU",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf"
-    },
-    {
-      "author": "Haronex Technology Private Limited",
-      "headline": "👉 Send your updated CV / Resume to: hr@haronex.com",
-      "time": "4h •",
-      "snippet": "Haronex Technology Private Limited\n\n4h • \n\nFollow\n\n🚀 WE’RE HIRING: INTERNSHIP OPPORTUNITIES AT HARONEX TECHNOLOGY 🚀\n\nAre you ready to kickstart your career with real-world experience, hands-on learning, and impactful growth? HARONEX Technology is looking for ambitious, driven, and passionate inter...",
-      "emails": [
-        "hr@haronex.com"
-      ],
-      "authorUrl": "https://www.linkedin.com/company/haronex-technology/",
-      "postActivityUrl": "https://www.linkedin.com/company/haronex-technology//posts/",
-      "applyUrl": "",
-      "roleKey": "flutter",
-      "matchedResume": "flutter_cv.pdf"
+      "roleKey": "software_dev",
+      "matchedResume": "SD.pdf"
     },
     {
       "author": "JYOTI PRASAD TRIPATHY",
@@ -165,8 +127,8 @@
       "authorUrl": "https://www.linkedin.com/in/abhijeet-shah-8b713322a/",
       "postActivityUrl": "https://www.linkedin.com/in/abhijeet-shah-8b713322a/recent-activity/all/",
       "applyUrl": "https://jiifto.in/",
-      "roleKey": "flutter",
-      "matchedResume": "flutter_cv.pdf"
+      "roleKey": "full_stack",
+      "matchedResume": "full_stack.pdf"
     },
     {
       "author": "Boost Pack",
@@ -177,8 +139,8 @@
       "authorUrl": "https://www.linkedin.com/company/boostpack01/",
       "postActivityUrl": "https://www.linkedin.com/company/boostpack01//posts/",
       "applyUrl": "https://lnkd.in/g72WJZ6x",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf"
+      "roleKey": "software_dev",
+      "matchedResume": "SD.pdf"
     },
     {
       "author": "Soumya sundar Mohapatra",
@@ -191,20 +153,8 @@
       "authorUrl": "https://www.linkedin.com/in/soumya-sundar-mohapatra-a59053265/",
       "postActivityUrl": "https://www.linkedin.com/in/soumya-sundar-mohapatra-a59053265/recent-activity/all/",
       "applyUrl": "",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf"
-    },
-    {
-      "author": "Gowtham K",
-      "headline": "Aspiring Full Stack Developer learning React, JavaScript, Node.js, and MongoDB, focused on building user-friendly web applications, improving skills through projects, and growing through real-world development experience",
-      "time": "3h •",
-      "snippet": "Gowtham K\n\n \n • 3rd+\n\nAspiring Full Stack Developer learning React, JavaScript, Node.js, and MongoDB, focused on building user-friendly web applications, improving skills through projects, and growing through real-world development experience\n\n3h • \n\nFollow\n\nI've been noticing something in the junio...",
-      "emails": [],
-      "authorUrl": "https://www.linkedin.com/in/k-gowtham-dev/",
-      "postActivityUrl": "https://www.linkedin.com/in/k-gowtham-dev/recent-activity/all/",
-      "applyUrl": "",
-      "roleKey": "java",
-      "matchedResume": "rajeev_java.pdf"
+      "roleKey": "flutter",
+      "matchedResume": "flutter_cv.pdf"
     },
     {
       "author": "Ayushman Pattanayak",

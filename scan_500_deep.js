@@ -34,24 +34,71 @@ function evaluateJobDescription(text) {
   return { isQualified: true, reason: 'Entry-level candidate profile match', badge: 'Verified 24h' };
 }
 
-// 2. Feed Post Evaluator: Distinguish genuine recruiter posts from job seekers
-function evaluateFeedPost(text) {
-  if (!text || text.length < 40) return { isHiring: false };
-  const norm = text.toLowerCase();
+// 2. Strict Feed Post Evaluator: Ensures only genuine tech hiring matching candidate's exact CVs
+function evaluateFeedPostStrict(p) {
+  const authorHeadline = (p.author + ' ' + (p.headline || '')).toLowerCase();
+  const text = (authorHeadline + ' ' + (p.text || '')).toLowerCase();
 
-  const seekerRegex = /\b(open to work|#opentowork|looking for (?:a )?(?:new )?(?:job|role|opportunity|internship)|seeking (?:immediate )?(?:job|opportunity)|hire me|aspiring developer)\b/i;
-  if (seekerRegex.test(norm)) return { isHiring: false, reason: 'Job seeker / Candidate post' };
-
-  if (/\b([4-9]|\d{2})\+?\s*(?:years|yrs)\b/i.test(norm)) {
-    return { isHiring: false, reason: 'Requires 4+ years experience' };
+  // 1. Candidate / job seeker filter (reject aspirants, people looking for work)
+  if (/aspiring|#opentowork|open to work|actively seeking|looking for (?:a )?(?:new )?(?:role|job|opportunity)|seeking (?:immediate )?(?:job|opportunity)|hire me|notice something in the junior/i.test(text)) {
+    return { isHiring: false, reason: 'Candidate / Job seeker post' };
   }
 
-  const hiringRegex = /\b(we are hiring|we're hiring|we are looking for|hiring freshers?|hiring interns?|internship opening|job opening|send your (?:resume|cv)|share your (?:resume|cv)|mail your (?:resume|cv)|dm your (?:resume|cv)|apply now|careers?@|hr@|hiring@|role:)\b/i;
-  if (!hiringRegex.test(norm)) {
-    return { isHiring: false, reason: 'Not an active hiring post' };
+  // 2. Paid placement / consultancy filter (reject spam agencies)
+  if (/paid services|placement assistance|training and placement|job guarantee|charges apply|consultancy|placement services/i.test(text)) {
+    return { isHiring: false, reason: 'Paid placement service / consultancy' };
   }
 
-  return { isHiring: true };
+  // 3. Non-technical / non-engineering role filter (reject HR, Marketing, Sales, BPO)
+  if (/hr internship|hr executive|human resources|talent acquisition|sales intern|marketing intern|business development|graphic design|content writer|bpo|telecaller/i.test(authorHeadline)) {
+    return { isHiring: false, reason: 'Non-technical / HR / Sales role' };
+  }
+
+  // 4. Senior role filter (applied to the job requirements, not the poster's personal past work)
+  const contentOnly = (p.text || '').toLowerCase();
+  if (/\b([3-9]|\d{2})\+?\s*(?:years|yrs)\s*(?:of)?\s*(?:exp|experience)\b/i.test(contentOnly)) {
+    return { isHiring: false, reason: 'Requires 3+ years experience' };
+  }
+
+  // 5. Must have explicit developer role match
+  const isFlutter = /flutter|dart|react native|mobile developer|android/i.test(text);
+  const isJava = /java|spring boot|backend/i.test(text);
+  const isFullStack = /full[\s-]stack|mern|react|next\.?js|node\.?js|frontend/i.test(text);
+  const isGeneralDev = /software (?:developer|engineer)|web developer|intern web|developer intern|sde|development engineer/i.test(text);
+  const isNoc = /noc|network engineer|cloud engineer|devops|linux/i.test(text);
+
+  if (!isFlutter && !isJava && !isFullStack && !isGeneralDev && !isNoc) {
+    return { isHiring: false, reason: 'No software / developer role match' };
+  }
+
+  // 6. Must have active hiring intent
+  if (!/we[’\']?re hiring|we are hiring|hiring:|hiring alert|is hiring|job opening|internship opportunities|send (?:your )?(?:resume|cv)|share (?:your )?(?:resume|cv)|mail (?:your )?(?:resume|cv)/i.test(text)) {
+    return { isHiring: false, reason: 'No active hiring intent' };
+  }
+
+  let matchedResume = 'SD.pdf';
+  let roleCategory = 'Software Developer';
+  let roleKey = 'software_dev';
+
+  if (isFlutter) {
+    matchedResume = 'flutter_cv.pdf';
+    roleCategory = 'Flutter / Mobile';
+    roleKey = 'flutter';
+  } else if (isJava && !isFullStack) {
+    matchedResume = 'rajeev_java.pdf';
+    roleCategory = 'Java Backend';
+    roleKey = 'java';
+  } else if (isFullStack) {
+    matchedResume = 'full_stack.pdf';
+    roleCategory = 'Full Stack Developer';
+    roleKey = 'full_stack';
+  } else if (isNoc) {
+    matchedResume = 'Ai_cv.pdf';
+    roleCategory = 'AI & NOC Engineer';
+    roleKey = 'ai_network';
+  }
+
+  return { isHiring: true, matchedResume, roleCategory, roleKey };
 }
 
 // 3. Category matchers for matching CVs
@@ -186,14 +233,13 @@ async function run500DeepScan() {
 
       // Filter and evaluate
       for (const p of extractedPosts) {
-        const evalRes = evaluateFeedPost(p.text);
+        const evalRes = evaluateFeedPostStrict(p);
         if (!evalRes.isHiring) continue;
 
         const key = (p.author + p.text.slice(0, 40)).toLowerCase();
         if (seenPostKeys.has(key)) continue;
         seenPostKeys.add(key);
 
-        const match = detectRoleMatch(p.headline + ' ' + p.text);
         verifiedPosts.push({
           author: p.author,
           headline: p.headline,
@@ -203,8 +249,8 @@ async function run500DeepScan() {
           authorUrl: p.authorUrl || `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(p.author)}`,
           postActivityUrl: p.authorUrl ? (p.authorUrl.includes('/in/') ? p.authorUrl.replace(/\/$/, '') + '/recent-activity/all/' : p.authorUrl + '/posts/') : '',
           applyUrl: p.applyUrl,
-          roleKey: match.roleKey,
-          matchedResume: match.matchedResume
+          roleKey: evalRes.roleKey,
+          matchedResume: evalRes.matchedResume
         });
       }
 
