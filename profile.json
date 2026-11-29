@@ -1,0 +1,141 @@
+{
+  "personal": {
+    "first_name": "Rajeev",
+    "last_name": "Ranjan",
+    "full_name": "Rajeev Ranjan",
+    "father_name": "Sidhnath ojha",
+    "email": "rajeevranjan9560807144@gmail.com",
+    "phone": "9310650163",
+    "phone_with_country_code": "+919310650163",
+    "phone_display": "+91 (93106) 50163",
+    "address": "Greater Noida",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "state_code": "UP",
+    "postal_code": "201310",
+    "country": "India"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/rajeev-ranjan",
+    "github": "https://github.com/rajeevranjan",
+    "portfolio": "https://rajeevranjan.dev",
+    "leetcode": "https://leetcode.com/rajeevranjan",
+    "geeksforgeeks": "https://www.geeksforgeeks.org/user/rajeevranjan"
+  },
+  "preferences": {
+    "source": "iimjobs.com",
+    "preferred_locations": ["Gurugram", "Mumbai", "Chennai"],
+    "current_work_location": "Not Applicable",
+    "notice_period": "Immediate / No notice period",
+    "notice_period_days": "0",
+    "willing_to_relocate": "Yes"
+  },
+  "experience": {
+    "current_company": "AventIQ",
+    "current_title": "Software Developer Intern",
+    "current_location": "Delhi",
+    "current_start_date": "07/01/2026",
+    "current_role_start_date": "10/23/2026",
+    "current_end_date": "10/2026",
+    "current_stipend": "Stipend - 10,000 INR / Month",
+    "is_current_worker": "No",
+    "previous_company": "Webdesino",
+    "previous_title": "Full Stack Developer",
+    "previous_location": "India",
+    "previous_start_date": "03/2025",
+    "previous_end_date": "09/2025",
+    "years_of_experience": "1.5"
+  },
+  "education": {
+    "school": "Sharda University",
+    "degree": "Bachelor of Technology (BTech)",
+    "field_of_study": "Computer Science and Engineering",
+    "graduation_year": "2027",
+    "start_year": "2023",
+    "gpa": "8.0",
+    "cgpa": "8.0"
+  },
+  "languages": [
+    {
+      "language": "English",
+      "fluent": "Yes",
+      "written_and_spoken": "Fluent"
+    }
+  ],
+  "compensation": {
+    "current_base_salary": "Stipend - 10,000 INR / Month",
+    "current_stipend_monthly": "10,000 INR",
+    "expected_salary": "4,00,000 INR",
+    "minimum_annual_salary": "4,00,000 INR",
+    "expected_salary_numeric": "400000",
+    "currency": "INR"
+  },
+  "work_authorization": {
+    "legally_authorized_to_work": "Yes",
+    "require_visa_sponsorship_now_or_future": "No",
+    "eligible_in_india": "Yes"
+  },
+  "demographics_and_eeo": {
+    "gender": "Male",
+    "veteran_status": "No",
+    "disability_status": "No",
+    "armed_forces": "No"
+  },
+  "resumes": {
+    "java": {
+      "file": "./resumes/rajeev_java.pdf",
+      "title": "Java Backend Developer",
+      "keywords": ["java", "spring boot", "backend", "microservices", "j2ee", "hibernate", "rest api"]
+    },
+    "flutter": {
+      "file": "./resumes/flutter_cv.pdf",
+      "title": "Flutter / Mobile App Developer",
+      "keywords": ["flutter", "dart", "mobile", "android", "ios", "cross-platform", "app developer"]
+    },
+    "ai_network": {
+      "file": "./resumes/Ai_cv.pdf",
+      "title": "AI / NOC Engineer",
+      "keywords": ["ai", "machine learning", "noc", "network", "tcp/ip", "cloud", "infrastructure"]
+    },
+    "full_stack": {
+      "file": "./resumes/full_stack.pdf",
+      "title": "Full Stack Developer",
+      "keywords": ["full stack", "fullstack", "mern", "react", "node", "frontend", "web developer"]
+    },
+    "default_software_dev": {
+      "file": "./resumes/SD.pdf",
+      "title": "Software Developer",
+      "keywords": ["software developer", "software engineer", "sde", "swe", "dsa", "c++", "python", "developer"]
+    }
+  },
+  "screening_questions": {
+    "father full name": "Sidhnath ojha",
+    "how did you hear about us": "iimjobs.com",
+    "relatives employed by company": "No",
+    "pwc auditor": "No",
+    "finra license": "No",
+    "vendor worker": "No",
+    "previously applied": "No",
+    "right to work": "Yes",
+    "preferred work location": "Gurugram, Mumbai, Chennai",
+    "most recent employer": "AventIQ",
+    "start date with most recent employer": "07/01/2026",
+    "start date in most recent role": "10/23/2026",
+    "most recent base salary": "Stipend - 10,000 INR / Month",
+    "minimum annual salary requirement": "4,00,000 INR",
+    "notice period": "Immediate / No notice period",
+    "engaged in other business": "No",
+    "disability or medical adjustments": "No",
+    "additional information impacting application": "No",
+    "served in armed forces": "No",
+    "consent to terms and conditions": "Yes"
+  },
+  "custom_answers": {
+    "why do you want to work here": "I have hands-on experience building scalable applications, REST APIs, and modern user interfaces. I am excited about your company's technical vision and eager to contribute directly to impactful engineering solutions.",
+    "describe a challenging project": "At AventIQ, I built and integrated scalable cloud storage with AWS S3 and serverless Lambda functions for real-world deployed applications, improving processing reliability and performance.",
+    "how did you hear about this role": "iimjobs.com",
+    "willing to relocate": "Yes",
+    "earliest start date": "Immediately",
+    "notice period": "Immediate / No notice period"
+  }
+}

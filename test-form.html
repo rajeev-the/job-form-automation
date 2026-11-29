@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Acme Corp - Senior Software Engineer Job Application</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; padding: 40px; color: #1e293b; }
+    .container { max-width: 680px; margin: 0 auto; background: white; padding: 32px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+    h1 { margin-top: 0; font-size: 24px; color: #0f172a; }
+    .subtitle { color: #64748b; margin-bottom: 24px; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; box-sizing: border-box;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .file-drop { border: 2px dashed #cbd5e1; padding: 20px; border-radius: 8px; text-align: center; }
+    button.submit { background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    button.submit:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Acme Corp</h1>
+    <div class="subtitle">Applying for <strong>Senior Software Engineer</strong></div>
+
+    <form id="job-application">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="first_name">First Name *</label>
+          <input type="text" id="first_name" name="first_name" placeholder="First Name">
+        </div>
+        <div class="form-group">
+          <label for="last_name">Last Name *</label>
+          <input type="text" id="last_name" name="last_name" placeholder="Last Name">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" placeholder="you@domain.com">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+      </div>
+
+      <div class="form-group">
+        <label for="resume">Resume / CV *</label>
+        <div class="file-drop">
+          <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="linkedin">LinkedIn Profile URL</label>
+        <input type="text" id="linkedin" name="job_application[answers][linkedin]" placeholder="https://linkedin.com/in/username">
+      </div>
+
+      <div class="form-group">
+        <label for="github">GitHub Profile URL</label>
+        <input type="text" id="github" name="job_application[answers][github]" placeholder="https://github.com/username">
+      </div>
+
+      <div class="form-group">
+        <label for="portfolio">Portfolio Website / Personal Website</label>
+        <input type="text" id="portfolio" name="website" placeholder="https://yourportfolio.com">
+      </div>
+
+      <div class="form-group">
+        <label for="work_auth">Are you legally authorized to work in this country? *</label>
+        <select id="work_auth" name="authorized_to_work">
+          <option value="">-- Please select --</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="sponsorship">Will you now or in the future require visa sponsorship? *</label>
+        <select id="sponsorship" name="visa_sponsorship">
+          <option value="">-- Please select --</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="why_work_here">Why do you want to work here?</label>
+        <textarea id="why_work_here" name="why_us" rows="4" placeholder="Tell us why you are interested in this position..."></textarea>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <button type="submit" class="submit">Submit Application</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

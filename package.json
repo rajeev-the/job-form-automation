@@ -1,0 +1,24 @@
+{
+  "name": "automation",
+  "version": "1.0.0",
+  "description": "Browser-based Job Application Form Autofiller with Screen Recognition",
+  "main": "fill.js",
+  "scripts": {
+    "start": "node fill.js",
+    "test-form": "node fill.js --url file:///Users/rajeevranjan/Programming/automation/test-form.html",
+    "chrome": "./launch-chrome.sh"
+  },
+  "keywords": [
+    "autofill",
+    "job-applications",
+    "puppeteer",
+    "browser-automation"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "pdf-parse": "^2.4.5",
+    "puppeteer-core": "^25.19.0"
+  }
+}
